@@ -38,7 +38,7 @@ async function call(path, body){
 function applyServer(s, minusAmount){
   const u = state.user || {};
   u.name = s.name; u.id = s.id; u.balance = s.balance; u.earned = s.earned; u.streak = s.streak;
-  u.invited = s.invited; u.l1 = s.l1; u.l2 = s.l2; u.refReward = s.refReward; u.joined = s.joined;
+  u.boost = s.boost; u.invited = s.invited; u.l1 = s.l1; u.l2 = s.l2; u.refReward = s.refReward; u.joined = s.joined;
   if (minusAmount) { u.balance -= minusAmount; u.earned -= minusAmount; } /* анимация reward() сама добавит сумму */
   state.user = u;
   state.mining.status = s.mining.status;
@@ -74,6 +74,8 @@ const I = {
 };
 const svg = k => `<svg viewBox="0 0 24 24">${I[k]}</svg>`;
 const fmt = n => Number(n || 0).toLocaleString('ru-RU',{minimumFractionDigits:1,maximumFractionDigits:1});
+const fmt0 = n => Math.round(Number(n || 0)).toLocaleString('ru-RU');
+const boostOf = u => u.boost || {pct:0,reward:48,from:0,nextAt:null,nextPct:null};
 const $ = s => document.querySelector(s);
 
 /* ---------- Звёзды ---------- */
@@ -99,10 +101,14 @@ const Views = {
   <div class="card"><div class="h"><h2>Energy Mining</h2><span class="tag ${m.status==='run'?'on':m.status==='ready'?'ok':''}">${{idle:'Остановлено',run:'Добыча идёт',ready:'Готово к сбору'}[m.status]}</span></div>
    <div class="timer" id="tm">24:00:00</div><div class="bar"><i id="pb"></i></div>
    <button class="btn" id="mb"></button></div>
+  ${(()=>{const b=boostOf(u);const span=b.nextAt!=null?(b.nextAt-b.from):1;const pr=b.nextAt!=null?Math.max(0,Math.min(100,Math.round((u.balance-b.from)/span*100))):100;
+   return `<div class="card"><div class="h"><h2>Бонус к майнингу</h2><span class="tag ok">+${b.pct}%</span></div>
+   <div class="muted">${b.nextAt!=null?`Награда за цикл: ${fmt(b.reward)} NEX. Накопите ${fmt0(b.nextAt)} NEX на балансе, и бонус вырастет до +${b.nextPct}% (осталось ${fmt0(Math.max(0,b.nextAt-u.balance))} NEX)`:`Награда за цикл: ${fmt(b.reward)} NEX. Достигнут максимальный бонус`}</div>
+   <div class="bar" style="margin:10px 0 0"><i style="width:${pr}%"></i></div></div>`})()}
   <div class="card"><div class="h"><h2>Lucky Reward</h2><span class="tag ok">Серия: ${u.streak} дн.</span></div>
    <div class="m"><div class="ico">${svg('bolt')}</div><div class="t"><b>Ежедневная награда</b><span class="muted">${state.lucky?'Возвращайтесь завтра':'Случайная награда от 5 до 50 NEX'}</span></div><button class="btn sm" id="lk" ${state.lucky?'disabled':''}>Забрать</button></div></div>
   <div class="card"><div class="h"><h2>Уровень ${L.name}</h2><span class="muted">${L.nn?'до '+L.nn+': '+L.next+' NEX':'Максимум'}</span></div><div class="bar" style="margin:0"><i style="width:${L.pct}%"></i></div></div>
-  <div class="row"><div class="card stat"><b>${fmt(u.earned)}</b><span>Всего заработано</span></div><div class="card stat"><b>48</b><span>За цикл</span></div><div class="card stat"><b>${fmt(u.refReward)}</b><span>От сети</span></div></div>`},
+  <div class="row"><div class="card stat"><b>${fmt(u.earned)}</b><span>Всего заработано</span></div><div class="card stat"><b>${fmt0(boostOf(u).reward)}</b><span>За цикл</span></div><div class="card stat"><b>${fmt(u.refReward)}</b><span>От сети</span></div></div>`},
  missions(){
   const btn = m => m.s==='done' ? 'Готово' : (m.link && !m.opened ? 'Открыть' : (m.link ? 'Проверить' : 'Проверить'));
   const row=m=>`<div class="card m"><div class="ico">${svg(m.ic)}</div><div class="t"><b>${m.t}</b><span class="muted">${m.d}</span><div style="margin-top:6px"><span class="rw">+${m.r} NEX</span> <span class="tag ${m.s==='done'?'ok':''}">${{new:'Новое',check:'Проверка…',done:'Выполнено'}[m.s]}</span></div></div>
@@ -115,7 +121,11 @@ const Views = {
   <div class="row"><div class="card stat"><b>${u.invited}</b><span>Приглашено</span></div><div class="card stat"><b>${fmt(u.refReward)}</b><span>Награды, NEX</span></div></div>
   <div class="card"><div class="h"><h2>Уровни сети</h2></div>
   <div class="m" style="margin-bottom:12px"><div class="ico num" style="font-size:14px;color:var(--gold)">10%</div><div class="t"><b>Первый уровень</b><span class="muted">${u.l1} пользователей</span></div></div>
-  <div class="m"><div class="ico num" style="font-size:14px;color:var(--gold)">3%</div><div class="t"><b>Второй уровень</b><span class="muted">${u.l2} пользователей</span></div></div></div>`},
+  <div class="m"><div class="ico num" style="font-size:14px;color:var(--gold)">3%</div><div class="t"><b>Второй уровень</b><span class="muted">${u.l2} пользователей</span></div></div></div>
+  <div class="card"><div class="h"><h2>Кошелёк и токен</h2><span class="tag">Скоро</span></div>
+  <div class="muted">Сейчас NEX — внутренние баллы приложения. Подключение кошелька и бонус к майнингу за хранение токена появятся только после запуска самого токена. Сроков пока нет, как только они будут известны, объявим в канале.</div>
+  <button class="btn" style="margin-top:10px" disabled>Подключить кошелёк</button>
+  <div style="margin-top:10px"><a id="nl" style="color:var(--cyan)">Следить за новостями в канале</a></div></div>`},
  ranking(u){
   const t=state.top.slice();
   while(t.length<3) t.push({name:'—',earned:0,me:false,empty:true});
@@ -167,6 +177,7 @@ function render(){
     }
   });
   if(state.tab==='network'){
+    $('#nl').onclick=()=>openLink(CHANNEL_URL);
     $('#cp').onclick=e=>{try{navigator.clipboard.writeText(refLink())}catch(x){}e.target.textContent='Скопировано'};
     $('#sh').onclick=()=>{
       const url='https://t.me/share/url?url='+encodeURIComponent(refLink())+'&text='+encodeURIComponent('Фарми NEX в NEXORA 🚀');
@@ -176,7 +187,7 @@ function render(){
 }
 function bindHome(){
   const m=state.mining,mb=$('#mb');
-  mb.textContent={idle:'Start Mining',run:'Добыча идёт…',ready:'Claim 48 NEX'}[m.status];mb.disabled=m.status==='run';
+  mb.textContent={idle:'Start Mining',run:'Добыча идёт…',ready:'Claim '+fmt0(boostOf(state.user).reward)+' NEX'}[m.status];mb.disabled=m.status==='run';
   mb.onclick=async()=>{try{if(m.status==='idle'){await api.startMining();render()}
     else if(m.status==='ready'){const r=await api.claimMining();render();reward(r.amount)}}catch(e){resync()}};
   $('#lk').onclick=async()=>{try{const r=await api.claimLucky();render();reward(r.amount)}catch(e){resync()}};
