@@ -17,6 +17,9 @@ const ERR = {
   not_subscribed: 'Вы ещё не подписаны на канал. Подпишитесь и нажмите «Проверить» снова.',
   no_invites: 'Пока никто не перешёл по вашей ссылке. Пригласите друга (вкладка Network).',
   check_failed: 'Не удалось проверить подписку. Попробуйте позже.',
+  few_invites: 'Пока приглашено меньше друзей, чем нужно. Поделитесь ссылкой во вкладке Network.',
+  low_streak: 'Серия дней пока короче нужной. Забирайте Lucky Reward каждый день.',
+  low_earned: 'Пока заработано меньше нужного. Продолжайте майнить и выполнять задания.',
   not_ready: 'Майнинг ещё не завершён.',
   already: 'Это уже выполнено.'
 };
@@ -60,14 +63,21 @@ const LEVELS = [['Starter',0],['Explorer',500],['Advanced',2000],['Expert',5000]
 const state = { tab:'home', user:null, mining:{status:'idle',endsAt:0,total:864e5}, lucky:false, lastTick:0,
   top:[], rank:0, topLoaded:false,
   missions:[
-    {id:1,ic:'send',t:'Подписаться на канал',d:'Новости и обновления NEXORA',r:30,s:'new',link:CHANNEL_URL},
-    {id:2,ic:'network',t:'Пригласить друга',d:'Друг должен запустить бота по вашей ссылке',r:20,s:'new'}]
+    {id:1,ic:'send',t:'Подписаться на канал',d:'Новости и обновления NEXORA',r:30,s:'new',link:CHANNEL_URL,group:'Основные'},
+    {id:2,ic:'network',t:'Пригласить друга',d:'Друг запустил бота по вашей ссылке',r:20,s:'new',kind:'invites',param:1,group:'Друзья'},
+    {id:3,ic:'network',t:'Пригласить 3 друзей',d:'Растите свою сеть',r:60,s:'new',kind:'invites',param:3,group:'Друзья'},
+    {id:4,ic:'network',t:'Пригласить 10 друзей',d:'Большая команда',r:200,s:'new',kind:'invites',param:10,group:'Друзья'},
+    {id:5,ic:'cal',t:'Серия 3 дня',d:'Забирайте Lucky Reward 3 дня подряд',r:25,s:'new',kind:'streak',param:3,group:'Активность'},
+    {id:6,ic:'cal',t:'Серия 7 дней',d:'Неделя без пропусков',r:60,s:'new',kind:'streak',param:7,group:'Активность'},
+    {id:7,ic:'bolt',t:'Заработать 100 NEX',d:'Майнинг и задания',r:10,s:'new',kind:'earned',param:100,group:'Заработок'},
+    {id:8,ic:'bolt',t:'Заработать 1 000 NEX',d:'Для настоящих майнеров',r:50,s:'new',kind:'earned',param:1000,group:'Заработок'}]
 };
 const I = {
   home:'<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
   missions:'<path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/>',
   network:'<circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5v4M12 11.5l-6 5.5M12 11.5l6 5.5"/>',
   ranking:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/>',
+  wallet:'<path d="M3 7a2 2 0 0 1 2-2h13v4"/><path d="M3 7v10a2 2 0 0 0 2 2h14a1 1 0 0 0 1-1v-3"/><path d="M21 9h-5a2 2 0 0 0 0 4h5z"/>',
   profile:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
   send:'<path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/>', globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
   bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>', cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/>'
@@ -101,31 +111,27 @@ const Views = {
   <div class="card"><div class="h"><h2>Energy Mining</h2><span class="tag ${m.status==='run'?'on':m.status==='ready'?'ok':''}">${{idle:'Остановлено',run:'Добыча идёт',ready:'Готово к сбору'}[m.status]}</span></div>
    <div class="timer" id="tm">24:00:00</div><div class="bar"><i id="pb"></i></div>
    <button class="btn" id="mb"></button></div>
-  ${(()=>{const b=boostOf(u);const span=b.nextAt!=null?(b.nextAt-b.from):1;const pr=b.nextAt!=null?Math.max(0,Math.min(100,Math.round((u.balance-b.from)/span*100))):100;
-   return `<div class="card"><div class="h"><h2>Бонус к майнингу</h2><span class="tag ok">+${b.pct}%</span></div>
-   <div class="muted">${b.nextAt!=null?`Награда за цикл: ${fmt(b.reward)} NEX. Накопите ${fmt0(b.nextAt)} NEX на балансе, и бонус вырастет до +${b.nextPct}% (осталось ${fmt0(Math.max(0,b.nextAt-u.balance))} NEX)`:`Награда за цикл: ${fmt(b.reward)} NEX. Достигнут максимальный бонус`}</div>
-   <div class="bar" style="margin:10px 0 0"><i style="width:${pr}%"></i></div></div>`})()}
   <div class="card"><div class="h"><h2>Lucky Reward</h2><span class="tag ok">Серия: ${u.streak} дн.</span></div>
    <div class="m"><div class="ico">${svg('bolt')}</div><div class="t"><b>Ежедневная награда</b><span class="muted">${state.lucky?'Возвращайтесь завтра':'Случайная награда от 5 до 50 NEX'}</span></div><button class="btn sm" id="lk" ${state.lucky?'disabled':''}>Забрать</button></div></div>
   <div class="card"><div class="h"><h2>Уровень ${L.name}</h2><span class="muted">${L.nn?'до '+L.nn+': '+L.next+' NEX':'Максимум'}</span></div><div class="bar" style="margin:0"><i style="width:${L.pct}%"></i></div></div>
   <div class="row"><div class="card stat"><b>${fmt(u.earned)}</b><span>Всего заработано</span></div><div class="card stat"><b>${fmt0(boostOf(u).reward)}</b><span>За цикл</span></div><div class="card stat"><b>${fmt(u.refReward)}</b><span>От сети</span></div></div>`},
- missions(){
-  const btn = m => m.s==='done' ? 'Готово' : (m.link && !m.opened ? 'Открыть' : (m.link ? 'Проверить' : 'Проверить'));
-  const row=m=>`<div class="card m"><div class="ico">${svg(m.ic)}</div><div class="t"><b>${m.t}</b><span class="muted">${m.d}</span><div style="margin-top:6px"><span class="rw">+${m.r} NEX</span> <span class="tag ${m.s==='done'?'ok':''}">${{new:'Новое',check:'Проверка…',done:'Выполнено'}[m.s]}</span></div></div>
+ missions(u){
+  const cur=m=>m.kind==='invites'?u.invited:m.kind==='streak'?u.streak:m.kind==='earned'?u.earned:0;
+  const btn=m=>m.s==='done'?'Готово':(m.link?(m.opened?'Проверить':'Открыть'):(cur(m)>=m.param?'Забрать':'Проверить'));
+  const prog=m=>{if(!m.param)return '';const c=Math.min(cur(m),m.param);return `<div class="mprog"><i style="width:${Math.round(c/m.param*100)}%"></i></div><span class="muted" style="font-size:12px">${fmt0(c)} / ${fmt0(m.param)}</span>`};
+  const row=m=>`<div class="card m"><div class="ico">${svg(m.ic)}</div><div class="t"><b>${m.t}</b><span class="muted">${m.d}</span><div style="margin-top:6px"><span class="rw">+${m.r} NEX</span> <span class="tag ${m.s==='done'?'ok':''}">${{new:'Новое',check:'Проверка…',done:'Выполнено'}[m.s]}</span></div>${m.s==='done'?'':prog(m)}</div>
   <button class="btn sm" data-m="${m.id}" ${m.s!=='new'?'disabled':''}>${btn(m)}</button></div>`;
-  return `<div class="top"><h1 style="font-size:20px">Задания</h1></div>${state.missions.map(row).join('')}<div class="note">Новые задания появятся скоро. Награда начисляется один раз, проверка выполняется сервером.</div>`},
+  let out='<div class="top"><h1 style="font-size:20px">Задания</h1></div>',g='';
+  state.missions.forEach(m=>{ if(m.group!==g){g=m.group;out+=`<div class="h"><h2>${g}</h2></div>`} out+=row(m); });
+  return out+'<div class="note">Награда начисляется один раз, условия проверяет сервер. Новые задания появятся скоро.</div>'},
  network(u){return `<div class="top"><h1 style="font-size:20px">Network</h1></div>
-  <div class="card"><b>Приглашайте друзей — это бонус, а не условие</b><div class="muted">Вы зарабатываете и самостоятельно. Бонус начисляется с наград ваших друзей и их друзей, а не за регистрацию.</div>
+  <div class="card"><b>Приглашайте друзей — это бонус, а не условие</b><div class="muted">Когда друг запустит бота по вашей ссылке и сделает первый сбор майнинга, вы получите +25 NEX, а он +10 NEX. Дальше вы получаете 10% с его наград и 3% с наград его друзей.</div>
   <div class="link"><span id="ref">t.me/${BOT_USER}?start=ref_${u.id}</span><button class="btn sm" id="cp">Copy Link</button></div>
   <button class="btn" id="sh" style="margin-top:10px">Поделиться ссылкой</button></div>
   <div class="row"><div class="card stat"><b>${u.invited}</b><span>Приглашено</span></div><div class="card stat"><b>${fmt(u.refReward)}</b><span>Награды, NEX</span></div></div>
   <div class="card"><div class="h"><h2>Уровни сети</h2></div>
   <div class="m" style="margin-bottom:12px"><div class="ico num" style="font-size:14px;color:var(--gold)">10%</div><div class="t"><b>Первый уровень</b><span class="muted">${u.l1} пользователей</span></div></div>
-  <div class="m"><div class="ico num" style="font-size:14px;color:var(--gold)">3%</div><div class="t"><b>Второй уровень</b><span class="muted">${u.l2} пользователей</span></div></div></div>
-  <div class="card"><div class="h"><h2>Кошелёк и токен</h2><span class="tag">Скоро</span></div>
-  <div class="muted">Сейчас NEX — внутренние баллы приложения. Подключение кошелька и бонус к майнингу за хранение токена появятся только после запуска самого токена. Сроков пока нет, как только они будут известны, объявим в канале.</div>
-  <button class="btn" style="margin-top:10px" disabled>Подключить кошелёк</button>
-  <div style="margin-top:10px"><a id="nl" style="color:var(--cyan)">Следить за новостями в канале</a></div></div>`},
+  <div class="m"><div class="ico num" style="font-size:14px;color:var(--gold)">3%</div><div class="t"><b>Второй уровень</b><span class="muted">${u.l2} пользователей</span></div></div></div>`},
  ranking(u){
   const t=state.top.slice();
   while(t.length<3) t.push({name:'—',earned:0,me:false,empty:true});
@@ -136,6 +142,21 @@ const Views = {
   <div class="pod">${p(1)}${p(0)}${p(2)}</div>
   ${rest.length?`<div class="card">${rest.map((r,i)=>`<div class="rk ${r.me?'me':''}"><span class="n">${i+4}</span>${Avatar(r.name)}<b style="flex:1">${esc(r.name)}</b><span class="rw">${fmt(r.earned)} NEX</span></div>`).join('')}</div>`:''}
   <div class="card me-bar m"><span class="n num" style="color:var(--gold)">${state.rank||'—'}</span>${Avatar(u.name)}<b style="flex:1">Вы</b><span class="rw">${fmt(u.earned)} NEX</span></div>`},
+ wallet(u){
+  const b=boostOf(u);
+  const span=b.nextAt!=null?(b.nextAt-b.from):1;
+  const pr=b.nextAt!=null?Math.max(0,Math.min(100,Math.round((u.balance-b.from)/span*100))):100;
+  const rows=(b.tiers||[]).map(t=>{const cur=t[0]===b.from,got=t[0]<=u.balance;return `<div class="m tier ${cur?'on':got?'ok':''}"><div class="ico num" style="font-size:13px;color:var(--gold)">+${t[1]}%</div><div class="t"><b>от ${fmt0(t[0])} NEX</b><span class="muted">${cur?'Ваш уровень сейчас':got?'Пройден':''}</span></div></div>`}).join('');
+  return `<div class="top"><h1 style="font-size:20px">Wallet</h1></div>
+  <div class="card" style="text-align:center"><small class="muted">Ваш баланс</small><div class="num" style="font-size:36px">${fmt(u.balance)}</div><small class="muted">NEX · внутренние баллы приложения</small></div>
+  <div class="card"><div class="h"><h2>Бонус к майнингу</h2><span class="tag ok">+${b.pct}%</span></div>
+   <div class="muted">${b.nextAt!=null?`Награда за цикл: ${fmt(b.reward)} NEX. Накопите ${fmt0(b.nextAt)} NEX на балансе, и бонус вырастет до +${b.nextPct}% (осталось ${fmt0(Math.max(0,b.nextAt-u.balance))} NEX)`:`Награда за цикл: ${fmt(b.reward)} NEX. Достигнут максимальный бонус`}</div>
+   <div class="bar" style="margin:10px 0 0"><i style="width:${pr}%"></i></div></div>
+  <div class="card"><div class="h"><h2>Уровни бонуса</h2></div>${rows}</div>
+  <div class="card"><div class="h"><h2>Токен в кошельке</h2><span class="tag">Скоро</span></div>
+   <div class="muted">После запуска токена NEX к бонусу за баланс добавится бонус за токены на подключённом кошельке. Подключение кошелька и условия появятся вместе с запуском токена, сроки и детали объявим в канале.</div>
+   <button class="btn" style="margin-top:10px" disabled>Подключить кошелёк</button>
+   <div style="margin-top:10px"><a id="nl" style="color:var(--cyan)">Новости в канале</a></div></div>`},
  profile(u){const L=levelOf(u.earned);
   return `<div class="top"><h1 style="font-size:20px">Профиль</h1></div>
   <div class="card" style="text-align:center">${Avatar(u.name).replace('class="av"','class="av" style="width:72px;height:72px;font-size:28px"')}<h2 style="font-size:18px">${esc(u.name)}</h2><div class="muted">Telegram ID: ${u.id}</div><div class="muted">В NEXORA с ${u.joined}</div></div>
@@ -156,13 +177,30 @@ function reward(amount){
 function addBalance(a){const u=state.user,from=u.balance;u.balance+=a;u.earned+=a;const t0=performance.now();
   (function f(t){const k=Math.min((t-t0)/900,1),el=$('#bal');if(el)el.textContent=fmt(from+(u.balance-from)*k);if(k<1)requestAnimationFrame(f)})(t0);}
 
+/* ---------- Небольшая полировка интерфейса ---------- */
+(function(){const st=document.createElement('style');st.textContent=`
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+#app.anim>*{animation:rise .4s ease both}
+#app.anim>*:nth-child(2){animation-delay:.04s}#app.anim>*:nth-child(3){animation-delay:.08s}#app.anim>*:nth-child(4){animation-delay:.12s}#app.anim>*:nth-child(5){animation-delay:.16s}#app.anim>*:nth-child(n+6){animation-delay:.2s}
+.btn{transition:transform .12s ease,filter .2s}.btn:active{transform:scale(.97)}
+.card{box-shadow:0 8px 24px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.05)}
+.mprog{height:6px;border-radius:6px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:8px}
+.mprog i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#55C8FF,#F5C76A)}
+.tier{padding:10px 12px;border-radius:14px;border:1px solid transparent;margin-bottom:8px}
+.tier.on{background:rgba(245,199,106,.10);border-color:rgba(245,199,106,.45)}
+.tier.ok{opacity:.65}
+#nav button{font-size:10.5px;padding-left:2px;padding-right:2px}
+.num{font-variant-numeric:tabular-nums}
+`;document.head.appendChild(st)})();
+function animate(){const ap=$('#app');ap.classList.remove('anim');void ap.offsetWidth;ap.classList.add('anim');}
+
 /* ---------- Рендер и события ---------- */
-function resync(){ api.me().then(()=>render()).catch(()=>{}); }
+function resync(){ api.me().then(()=>{animate();render()}).catch(()=>{}); }
 function render(){
   $('#app').innerHTML=Views[state.tab](state.user);
-  $('#nav').innerHTML=['home','missions','network','ranking','profile'].map(k=>`<button data-t="${k}" class="${state.tab===k?'on':''}">${svg(k)}${{home:'Home',missions:'Missions',network:'Network',ranking:'Ranking',profile:'Profile'}[k]}</button>`).join('');
+  $('#nav').innerHTML=['home','missions','network','ranking','wallet','profile'].map(k=>`<button data-t="${k}" class="${state.tab===k?'on':''}">${svg(k)}${{home:'Home',missions:'Missions',network:'Network',ranking:'Ranking',wallet:'Wallet',profile:'Profile'}[k]}</button>`).join('');
   $('#nav').querySelectorAll('button').forEach(b=>b.onclick=()=>{
-    state.tab=b.dataset.t;render();scrollTo(0,0);
+    state.tab=b.dataset.t;animate();render();scrollTo(0,0);
     if(state.tab==='ranking') api.top().then(()=>{ if(state.tab==='ranking') render(); }).catch(()=>{});
   });
   if(state.tab==='home')bindHome();
@@ -176,8 +214,8 @@ function render(){
       if(e.message==='already') resync(); else notify(errText(e.message));
     }
   });
+  if(state.tab==='wallet')$('#nl').onclick=()=>openLink(CHANNEL_URL);
   if(state.tab==='network'){
-    $('#nl').onclick=()=>openLink(CHANNEL_URL);
     $('#cp').onclick=e=>{try{navigator.clipboard.writeText(refLink())}catch(x){}e.target.textContent='Скопировано'};
     $('#sh').onclick=()=>{
       const url='https://t.me/share/url?url='+encodeURIComponent(refLink())+'&text='+encodeURIComponent('Фарми NEX в NEXORA 🚀');
