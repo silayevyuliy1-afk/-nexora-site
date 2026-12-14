@@ -1,10 +1,160 @@
-/* ---------- Telegram WebApp (безопасно без SDK) ---------- */
+/* ===== NEXORA · Gold Galaxy ===== */
 const tg = window.Telegram && window.Telegram.WebApp;
-if (tg) { try { tg.ready(); tg.expand(); tg.setHeaderColor('#070D1C'); tg.setBackgroundColor('#070D1C'); } catch (e) {} }
+if (tg) { try { tg.ready(); tg.expand(); tg.setHeaderColor('#07070d'); tg.setBackgroundColor('#07070d'); } catch (e) {} }
 
 const API_URL = 'https://nexora-bot-yuf7.onrender.com';
 const BOT_USER = 'NexoraFarmBot';
 const CHANNEL_URL = 'https://t.me/nexorafarm_news';
+
+/* ---------- Оформление (встроено, style.css больше не нужен) ---------- */
+const CSS = `
+:root{--g1:#FFE9A8;--g2:#F5C76A;--g3:#C98B1E;--txt:#F6EEDC;--mut:#A89F88;--cy:#7FD9FF;--fd:'Unbounded','Manrope',system-ui,sans-serif;--fb:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:#07070d;color:var(--txt);font-family:var(--fb);-webkit-font-smoothing:antialiased;overscroll-behavior:none}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(520px 340px at 85% -6%,rgba(245,185,80,.22),transparent 65%),radial-gradient(520px 380px at -8% 38%,rgba(120,80,200,.16),transparent 65%),radial-gradient(560px 420px at 50% 112%,rgba(245,185,80,.12),transparent 65%);background-size:130% 130%,130% 130%,150% 150%;animation:nebula 45s ease-in-out infinite alternate}
+body::after{content:"";position:fixed;top:9%;left:-14%;width:130px;height:2px;background:linear-gradient(90deg,transparent,#fff);pointer-events:none;opacity:0;z-index:0;animation:shoot 12s linear 3s infinite}
+#stars{position:fixed;left:0;top:0;width:100%;height:100%;z-index:0;pointer-events:none}
+#app{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:14px 14px 124px}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:5;padding:8px 10px calc(10px + env(safe-area-inset-bottom));pointer-events:none}
+#nav{pointer-events:auto;max-width:520px;margin:0 auto;display:flex;gap:2px;border-radius:24px;padding:6px;background:linear-gradient(180deg,rgba(34,29,21,.95),rgba(14,12,12,.97));border:1px solid rgba(245,199,106,.30);box-shadow:0 12px 32px rgba(0,0,0,.65);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+#nav button{flex:1;min-width:0;border:0;background:transparent;color:#8d8366;font:700 9.5px/1 var(--fb);display:flex;flex-direction:column;align-items:center;gap:5px;padding:8px 0 7px;border-radius:18px;transition:transform .15s}
+#nav button:active{transform:scale(.93)}
+#nav button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#nav button.on{color:var(--g1);background:linear-gradient(180deg,rgba(96,72,26,.6),rgba(46,34,14,.6));box-shadow:inset 0 0 0 1px rgba(245,199,106,.55),0 0 18px rgba(245,199,106,.25)}
+#nav button.on svg{filter:drop-shadow(0 0 6px rgba(245,199,106,.75))}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes nebula{from{background-position:0% 0%,100% 0%,50% 100%}to{background-position:25% 18%,75% 25%,45% 85%}}
+@keyframes shoot{0%{transform:translate(0,0) rotate(24deg);opacity:0}4%{opacity:.9}14%{transform:translate(120vw,55vw) rotate(24deg);opacity:0}100%{opacity:0}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes spark{from{transform:translate(0,0) scale(1);opacity:1}to{transform:translate(var(--x),var(--y)) scale(.2);opacity:0}}
+@keyframes pop{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
+#app.anim>*{animation:rise .45s ease both}
+#app.anim>*:nth-child(2){animation-delay:.05s}#app.anim>*:nth-child(3){animation-delay:.1s}#app.anim>*:nth-child(4){animation-delay:.15s}#app.anim>*:nth-child(5){animation-delay:.2s}#app.anim>*:nth-child(n+6){animation-delay:.25s}
+.coinfloat{animation:floaty 6s ease-in-out infinite}
+.top{display:flex;align-items:center;justify-content:space-between;margin:2px 2px 8px}
+.top h1{margin:0;font:800 20px var(--fd);background:linear-gradient(90deg,#FFEFB8,#D9A03A);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo{display:flex;align-items:center;gap:8px;font:800 17px var(--fd);letter-spacing:.5px;background:linear-gradient(90deg,#FFEFB8,#D9A03A);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lvl-chip{display:flex;align-items:center;gap:6px;padding:5px 12px 5px 7px;border-radius:999px;border:1px solid rgba(245,199,106,.55);background:linear-gradient(180deg,rgba(64,48,18,.85),rgba(28,22,12,.85));font:800 12px var(--fb);color:var(--g1)}
+.hero-wrap{text-align:center;margin-bottom:6px}
+.hero-svg{width:100%;max-width:340px;height:auto;display:block;margin:-4px auto 0}
+.hello{color:var(--mut);font-size:13px;margin-top:-8px}.hello b{color:var(--g1)}
+.bal{font:800 46px/1.1 var(--fd);margin:6px 0 2px;filter:drop-shadow(0 0 18px rgba(245,199,106,.35))}
+.num{font-family:var(--fd);font-weight:800;font-variant-numeric:tabular-nums;background:linear-gradient(180deg,#FFF4C8,#E2A93A);-webkit-background-clip:text;background-clip:text;color:transparent}
+.chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:14px 0 14px}
+.chip{padding:7px 13px;border-radius:999px;font:800 12px var(--fb);background:rgba(255,255,255,.05);border:1px solid rgba(245,199,106,.25);color:#d8cdb0}
+.chip.gold{background:linear-gradient(180deg,rgba(84,62,20,.75),rgba(40,30,12,.75));border-color:rgba(245,199,106,.65);color:var(--g1)}
+.card{position:relative;border-radius:22px;padding:16px;margin-bottom:12px;border:1.5px solid transparent;background:linear-gradient(160deg,#171320,#0e0c15) padding-box,linear-gradient(135deg,#FFE7A6,#7a5412 60%,#d9a63c) border-box;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.hero{text-align:center}
+.emblem{display:flex;justify-content:center;margin:2px 0 8px;filter:drop-shadow(0 0 16px var(--zc,#F5C76A))}
+.h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+h2{margin:0;font:800 15px/1.2 var(--fd);color:var(--g1)}
+.muted{color:var(--mut);font-size:13px;line-height:1.45}
+.tag{display:inline-block;padding:5px 10px;border-radius:999px;font-size:11px;font-weight:800;background:rgba(255,255,255,.07);color:#cbbd9a;border:1px solid rgba(245,199,106,.2);white-space:nowrap}
+.tag.on{background:rgba(127,217,255,.12);color:#9ED8FF;border-color:rgba(127,217,255,.4)}
+.tag.ok{background:rgba(245,199,106,.14);color:var(--g1);border-color:rgba(245,199,106,.5)}
+.timer{font:800 38px var(--fd);text-align:center;letter-spacing:1px;margin:2px 0 4px;background:linear-gradient(180deg,#fff,#EBCB8A);-webkit-background-clip:text;background-clip:text;color:transparent}
+.bar{height:8px;border-radius:8px;background:rgba(255,255,255,.08);overflow:hidden}
+.bar i,.mprog i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,#8F5E12,#F5C76A,#FFF0B8);box-shadow:0 0 12px rgba(245,199,106,.5)}
+.mprog{height:6px;border-radius:6px;background:rgba(255,255,255,.08);overflow:hidden;flex:1}
+.rail{position:relative;height:8px;border-radius:8px;background:rgba(255,255,255,.08);margin:18px 6px 18px}
+.rail i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,#3E7FB8,#F5C76A);box-shadow:0 0 12px rgba(245,199,106,.45)}
+.rkm{position:absolute;top:50%;width:46px;height:26px;transform:translate(-50%,-50%);filter:drop-shadow(0 0 8px rgba(255,170,60,.85))}
+.btn{width:100%;border:0;border-radius:16px;padding:14px;font:800 14px var(--fb);color:#3a2503;background:linear-gradient(180deg,#FFE9A8,#E0A23A);box-shadow:0 8px 22px rgba(245,199,106,.28),inset 0 1px 0 rgba(255,255,255,.6);transition:transform .12s}
+.btn:active{transform:scale(.97)}
+.btn:disabled{background:linear-gradient(180deg,#3d3218,#2a2210);color:#a89968;box-shadow:inset 0 0 0 1px rgba(245,199,106,.25)}
+.btn.sm{width:auto;padding:10px 16px;border-radius:14px;font-size:12.5px;white-space:nowrap}
+.btn.ghost{background:transparent;color:var(--g1);box-shadow:inset 0 0 0 1.5px rgba(245,199,106,.5)}
+.m{display:flex;align-items:center;gap:12px}
+.ico{flex:0 0 46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,rgba(96,70,24,.75),rgba(34,26,12,.85));border:1px solid rgba(245,199,106,.38);color:var(--g2)}
+.ico svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.t{flex:1;min-width:0}.t b{display:block;font-size:14px;margin-bottom:2px}
+.rw{font:800 13px var(--fd);color:var(--g2)}
+.row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+.row .card{margin:0;padding:14px 6px;text-align:center}
+.row.two{grid-template-columns:repeat(2,1fr)}
+.stat b{display:block;font:800 17px var(--fd);color:var(--g1)}
+.stat span{display:block;margin-top:6px;font-size:11px;color:var(--mut)}
+.note{color:var(--mut);font-size:12px;text-align:center;margin:10px 8px}
+.grp{display:flex;align-items:center;gap:10px;margin:18px 4px 10px;font:800 11.5px var(--fd);letter-spacing:1.5px;text-transform:uppercase;color:var(--g2)}
+.grp::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(245,199,106,.5),transparent)}
+.mfoot{display:flex;align-items:center;gap:10px;margin-top:12px}
+.mfoot small{color:var(--mut);font-size:11px;white-space:nowrap}
+.mis.done{opacity:.6}
+.intro{display:flex;align-items:center;gap:12px}
+.intro svg{width:84px;height:48px;flex:0 0 84px;filter:drop-shadow(0 0 10px rgba(255,170,60,.7))}
+.linkbox{display:flex;gap:8px;align-items:center;background:rgba(0,0,0,.4);border:1px dashed rgba(245,199,106,.45);border-radius:14px;padding:8px 8px 8px 12px;margin:12px 0 10px}
+.linkbox span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12.5px;color:#d8cdb0}
+.step{display:flex;gap:12px;align-items:flex-start;margin-top:12px}
+.step i{flex:0 0 28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:800 12px var(--fd);font-style:normal;color:#3a2503;background:linear-gradient(160deg,#FFE9A8,#C98B1E)}
+.step div{font-size:13px;line-height:1.45;color:#d8cdb0}
+.lvlrow{display:flex;align-items:center;gap:12px;padding:10px 0}
+.lvlrow+.lvlrow{border-top:1px solid rgba(245,199,106,.12)}
+.pct{flex:0 0 52px;text-align:center;font:800 14px var(--fd);color:var(--g2)}
+.av{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:800 18px var(--fd);color:#3a2503;background:linear-gradient(160deg,#FFE9A8,#C98B1E);box-shadow:0 0 0 2px rgba(255,233,168,.35);flex:0 0 auto}
+.av.big{width:84px;height:84px;font-size:34px;margin:0 auto 10px;box-shadow:0 0 0 3px rgba(255,233,168,.55),0 0 28px rgba(245,199,106,.5)}
+.pod{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:8px;align-items:end;margin:6px 0 14px}
+.pc{text-align:center;min-width:0}.pc .av{margin:0 auto 6px}
+.pc b{display:block;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pc small{display:block;color:var(--g2);font-weight:800;font-size:11.5px;margin-bottom:6px}
+.ped{border-radius:14px 14px 0 0;display:flex;align-items:flex-start;justify-content:center;padding-top:8px;font:800 20px var(--fd)}
+.pc.p1 .ped{height:96px;background:linear-gradient(180deg,#FFE9A8,#B07818);color:#3a2503}
+.pc.p2 .ped{height:70px;background:linear-gradient(180deg,#E6EAF2,#8A93A6);color:#2a3042}
+.pc.p3 .ped{height:54px;background:linear-gradient(180deg,#E7B27C,#8A5428);color:#3a2010}
+.pc.p1 .av{width:58px;height:58px;box-shadow:0 0 0 3px rgba(255,233,168,.65),0 0 24px rgba(245,199,106,.6)}
+.rk{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid rgba(245,199,106,.15);margin-bottom:8px}
+.rk .n{width:26px;text-align:center;font:800 13px var(--fd);color:var(--mut)}
+.rk .av{width:36px;height:36px;font-size:14px}
+.rk b{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13.5px}
+.rk.me{border-color:rgba(245,199,106,.75);background:linear-gradient(90deg,rgba(245,199,106,.18),rgba(245,199,106,.04))}
+.chips2{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+.chip2{padding:6px 12px;border-radius:999px;background:rgba(127,217,255,.10);border:1px solid rgba(127,217,255,.32);font-size:12px;font-weight:800;color:#bfe8ff}
+.chip2.gold{background:rgba(245,199,106,.14);border-color:rgba(245,199,106,.55);color:var(--g1)}
+.pager{display:flex;justify-content:center;align-items:center;gap:14px;margin:6px 0 12px}
+.pager button{width:48px;height:40px;border-radius:12px;border:0;font-size:20px;font-weight:800;background:linear-gradient(180deg,#FFE9A8,#E0A23A);color:#4a3206;box-shadow:0 6px 16px rgba(245,199,106,.25)}
+.pager button:disabled{background:rgba(255,255,255,.12);color:rgba(255,255,255,.35);box-shadow:none}
+.pager .pill{padding:9px 20px;border-radius:12px;background:rgba(5,10,26,.65);border:1px solid rgba(245,199,106,.45);font-weight:800}
+.lv{display:flex;align-items:center;gap:10px;padding:11px 14px;margin-bottom:8px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid rgba(245,199,106,.16)}
+.lv .ln{width:40px;font-weight:800;color:#9ED8FF}.lv .lz{display:flex}.lv .lt{flex:1;font-weight:700;font-size:13.5px}.lv .lr{font-weight:800;color:var(--g2)}
+.lv.ok{opacity:.55}
+.lv.on{background:linear-gradient(90deg,rgba(245,199,106,.26),rgba(127,217,255,.14));border-color:rgba(245,199,106,.8);box-shadow:0 0 20px rgba(245,199,106,.3)}
+.zones{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 10px;position:relative;scrollbar-width:none}
+.zones::-webkit-scrollbar{display:none}
+.zn{flex:0 0 92px;text-align:center;padding:10px 6px;border-radius:16px;border:1px solid rgba(245,199,106,.18);background:rgba(255,255,255,.03)}
+.zn b{display:block;font-size:12px;margin-top:6px}.zn span{font-size:11px;opacity:.7}
+.zn.on{border-color:var(--zc);box-shadow:0 0 18px var(--zc);background:rgba(255,255,255,.07)}
+.zn.lock{filter:grayscale(1);opacity:.45}
+.pop{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:50;background:rgba(0,0,0,.5);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.pop .box{border-radius:26px;padding:22px 38px;text-align:center;border:1.5px solid #F5C76A;background:linear-gradient(160deg,#2a2010,#0e0c15);box-shadow:0 0 60px rgba(245,199,106,.45);animation:pop .3s ease both}
+.pop .box svg{width:90px;height:50px;filter:drop-shadow(0 0 10px rgba(255,170,60,.8))}
+.pop .num{font-size:40px;display:block;margin-top:4px}
+.spark{position:fixed;left:50%;top:50%;width:6px;height:6px;border-radius:50%;background:#FFE08A;z-index:51;pointer-events:none;box-shadow:0 0 8px #F5C76A;animation:spark 1s ease-out forwards}
+`;
+(function(){
+  document.querySelectorAll('link[rel="stylesheet"]').forEach(l=>{ if((l.getAttribute('href')||'').indexOf('fonts.googleapis')<0) l.remove(); });
+  const f=document.createElement('link'); f.rel='stylesheet'; f.href='https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Manrope:wght@500;700;800&display=swap'; document.head.appendChild(f);
+  const st=document.createElement('style'); st.textContent=CSS; document.head.appendChild(st);
+})();
+
+/* ---------- Общие SVG-определения: градиенты и ракета-маскот ---------- */
+const DEFS=`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gRim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF3C4"/><stop offset="1" stop-color="#A8701A"/></linearGradient>
+<linearGradient id="gRim2" x1="1" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#D9A63C"/><stop offset="1" stop-color="#FFE08A"/></linearGradient>
+<radialGradient id="gFace" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#FFECA8"/><stop offset=".6" stop-color="#E2A93A"/><stop offset="1" stop-color="#A86F14"/></radialGradient>
+<radialGradient id="gHalo"><stop offset="0" stop-color="#FFC25A" stop-opacity=".55"/><stop offset="1" stop-color="#FFC25A" stop-opacity="0"/></radialGradient>
+<linearGradient id="gBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFDF6"/><stop offset="1" stop-color="#CDBFA0"/></linearGradient>
+<linearGradient id="gFlame" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#FFEFA0"/><stop offset=".5" stop-color="#FFAA3C"/><stop offset="1" stop-color="#FF6A1E" stop-opacity="0"/></linearGradient>
+<filter id="fBlur"><feGaussianBlur stdDeviation="6"/></filter>
+<clipPath id="clBack"><rect x="-20" y="-40" width="340" height="152"/></clipPath>
+<clipPath id="clFront"><rect x="-20" y="112" width="340" height="160"/></clipPath>
+<g id="rk">
+<path d="M-27 0L-14 -5L-14 5Z" fill="url(#gFlame)"><animate attributeName="opacity" values=".55;1;.55" dur=".35s" repeatCount="indefinite"/></path>
+<path d="M-8 -7L-19 -16L-14 -6Z" fill="#C68A24"/><path d="M-8 7L-19 16L-14 6Z" fill="#C68A24"/>
+<path d="M-15 -7Q4 -11 24 0Q4 11 -15 7Z" fill="url(#gBody)"/>
+<path d="M10 -5.2Q18 -3.4 24 0Q18 3.4 10 5.2Q14 0 10 -5.2Z" fill="#F0B84A"/>
+<path d="M-12 -7.6L-9 -8.4L-9 8.4L-12 7.6Z" fill="#E8B246"/>
+<circle cx="2" cy="0" r="4.8" fill="#E8B246"/><circle cx="2" cy="0" r="3.8" fill="#1A2140"/><circle cx="1" cy="-1.3" r="1.2" fill="#7FA6FF" opacity=".85"/>
+</g></defs></svg>`;
+document.body.insertAdjacentHTML('afterbegin', DEFS);
 
 /* ---------- Утилиты ---------- */
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -15,18 +165,25 @@ function openLink(url){
 }
 const ERR = {
   not_subscribed: 'Вы ещё не подписаны на канал. Подпишитесь и нажмите «Проверить» снова.',
-  no_invites: 'Пока никто не перешёл по вашей ссылке. Пригласите друга (вкладка Network).',
-  check_failed: 'Не удалось проверить подписку. Попробуйте позже.',
   few_invites: 'Пока приглашено меньше друзей, чем нужно. Поделитесь ссылкой во вкладке Network.',
   low_streak: 'Серия дней пока короче нужной. Забирайте Lucky Reward каждый день.',
   low_earned: 'Пока заработано меньше нужного. Продолжайте майнить и выполнять задания.',
+  few_mines: 'Вы собрали майнинг меньше раз, чем нужно. Продолжайте майнить.',
+  few_lucky: 'Вы забирали Lucky Reward меньше раз, чем нужно. Заходите каждый день.',
+  low_level: 'Ваш уровень пока ниже нужного. Копите NEX на балансе.',
+  low_refearn: 'С сети пока заработано меньше нужного. Приглашайте друзей.',
+  check_failed: 'Не удалось проверить подписку. Попробуйте позже.',
   not_ready: 'Майнинг ещё не завершён.',
   already: 'Это уже выполнено.'
 };
 const errText = m => ERR[m] || 'Что-то пошло не так. Попробуйте ещё раз через минуту.';
 const refLink = () => 'https://t.me/' + BOT_USER + '?start=ref_' + (state.user ? state.user.id : '');
+const fmt = n => Number(n || 0).toLocaleString('ru-RU',{minimumFractionDigits:1,maximumFractionDigits:1});
+const fmt0 = n => Math.round(Number(n || 0)).toLocaleString('ru-RU');
+const boostOf = u => u.boost || {level:1,levels:1000,pct:0,reward:48,from:0,nextAt:100,nextReward:48.1};
+const $ = s => document.querySelector(s);
 
-/* ---------- API-слой: настоящий сервер ---------- */
+/* ---------- API ---------- */
 async function call(path, body){
   const r = await fetch(API_URL + path, {
     method: 'POST',
@@ -42,7 +199,8 @@ function applyServer(s, minusAmount){
   const u = state.user || {};
   u.name = s.name; u.id = s.id; u.balance = s.balance; u.earned = s.earned; u.streak = s.streak;
   u.boost = s.boost; u.invited = s.invited; u.l1 = s.l1; u.l2 = s.l2; u.refReward = s.refReward; u.joined = s.joined;
-  if (minusAmount) { u.balance -= minusAmount; u.earned -= minusAmount; } /* анимация reward() сама добавит сумму */
+  u.mines = s.mines || 0; u.luckies = s.luckies || 0;
+  if (minusAmount) { u.balance -= minusAmount; u.earned -= minusAmount; }
   state.user = u;
   state.mining.status = s.mining.status;
   state.mining.endsAt = s.mining.endsAt;
@@ -59,19 +217,30 @@ const api = {
   async top(){ const s = await call('/api/top'); state.top = s.top; state.rank = s.rank; state.topLoaded = true; return s; }
 };
 
-/* ---------- Данные ---------- */
-const LEVELS = [['Starter',0],['Explorer',500],['Advanced',2000],['Expert',5000],['Master',12000]];
-const state = { tab:'home', user:null, mining:{status:'idle',endsAt:0,total:864e5}, lucky:false, lastTick:0,
+/* ---------- Задания ---------- */
+const M = (id,ic,t,d,r,group,kind,param,link)=>({id:id,ic:ic,t:t,d:d,r:r,s:'new',group:group,kind:kind,param:param,link:link});
+const state = { tab:'home', user:null, mining:{status:'idle',endsAt:0,total:864e5}, lucky:false,
   top:[], rank:0, topLoaded:false, levels:null, lvPage:null,
   missions:[
-    {id:1,ic:'send',t:'Подписаться на канал',d:'Новости и обновления NEXORA',r:30,s:'new',link:CHANNEL_URL,group:'Основные'},
-    {id:2,ic:'network',t:'Пригласить друга',d:'Друг запустил бота по вашей ссылке',r:20,s:'new',kind:'invites',param:1,group:'Друзья'},
-    {id:3,ic:'network',t:'Пригласить 3 друзей',d:'Растите свою сеть',r:60,s:'new',kind:'invites',param:3,group:'Друзья'},
-    {id:4,ic:'network',t:'Пригласить 10 друзей',d:'Большая команда',r:200,s:'new',kind:'invites',param:10,group:'Друзья'},
-    {id:5,ic:'cal',t:'Серия 3 дня',d:'Забирайте Lucky Reward 3 дня подряд',r:25,s:'new',kind:'streak',param:3,group:'Активность'},
-    {id:6,ic:'cal',t:'Серия 7 дней',d:'Неделя без пропусков',r:60,s:'new',kind:'streak',param:7,group:'Активность'},
-    {id:7,ic:'bolt',t:'Заработать 100 NEX',d:'Майнинг и задания',r:10,s:'new',kind:'earned',param:100,group:'Заработок'},
-    {id:8,ic:'bolt',t:'Заработать 1 000 NEX',d:'Для настоящих майнеров',r:50,s:'new',kind:'earned',param:1000,group:'Заработок'}]
+    M(1,'send','Подписаться на канал','Новости и обновления NEXORA',30,'Основные',null,0,CHANNEL_URL),
+    M(2,'network','Пригласить друга','Друг запустил бота по вашей ссылке',20,'Друзья','invites',1),
+    M(3,'network','Пригласить 3 друзей','Растите свою сеть',60,'Друзья','invites',3),
+    M(4,'network','Пригласить 10 друзей','Большая команда',200,'Друзья','invites',10),
+    M(9,'bolt','Первый сбор майнинга','Запустите майнинг и заберите награду',15,'Майнинг','mines',1),
+    M(10,'bolt','Собрать майнинг 5 раз','Регулярность приносит NEX',50,'Майнинг','mines',5),
+    M(11,'bolt','Собрать майнинг 30 раз','Месяц на орбите',300,'Майнинг','mines',30),
+    M(5,'cal','Серия 3 дня','Забирайте Lucky Reward 3 дня подряд',25,'Активность','streak',3),
+    M(6,'cal','Серия 7 дней','Неделя без пропусков',60,'Активность','streak',7),
+    M(12,'cal','Lucky Reward 7 раз','Забирайте ежедневную награду',60,'Активность','lucky',7),
+    M(13,'cal','Lucky Reward 30 раз','Для самых верных',250,'Активность','lucky',30),
+    M(14,'ranking','Достичь 10 уровня','Копите NEX на балансе',20,'Уровни','level',10),
+    M(15,'ranking','Достичь 50 уровня','Зона Астероид',100,'Уровни','level',50),
+    M(16,'ranking','Достичь 100 уровня','Зона Комета впереди',250,'Уровни','level',100),
+    M(17,'ranking','Достичь 300 уровня','Путь к Звезде',600,'Уровни','level',300),
+    M(7,'bolt','Заработать 100 NEX','Майнинг и задания',10,'Заработок','earned',100),
+    M(8,'bolt','Заработать 1 000 NEX','Для настоящих майнеров',50,'Заработок','earned',1000),
+    M(18,'network','Заработать с сети 100 NEX','Бонусы с наград ваших друзей',50,'Заработок','refearn',100)
+  ]
 };
 const I = {
   home:'<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
@@ -80,13 +249,15 @@ const I = {
   ranking:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/>',
   wallet:'<path d="M3 7a2 2 0 0 1 2-2h13v4"/><path d="M3 7v10a2 2 0 0 0 2 2h14a1 1 0 0 0 1-1v-3"/><path d="M21 9h-5a2 2 0 0 0 0 4h5z"/>',
   profile:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
-  send:'<path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/>', globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
+  send:'<path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/>',
   bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>', cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/>'
 };
 const svg = k => `<svg viewBox="0 0 24 24">${I[k]}</svg>`;
-const fmt = n => Number(n || 0).toLocaleString('ru-RU',{minimumFractionDigits:1,maximumFractionDigits:1});
-const fmt0 = n => Math.round(Number(n || 0)).toLocaleString('ru-RU');
-const boostOf = u => u.boost || {level:1,levels:1000,pct:0,reward:48,from:0,nextAt:100,nextReward:48.1};
+
+/* ---------- Звёзды ---------- */
+(function(){const c=$('#stars'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;
+for(let i=0;i<90;i++){x.fillStyle=`rgba(${i%4?'255,255,255':'245,199,106'},${Math.random()*.7+.15})`;x.beginPath();x.arc(Math.random()*c.width,Math.random()*c.height,Math.random()*1.4+.2,0,7);x.fill();}})();
+
 const ZONES = ['Спутник','Астероид','Комета','Планета','Звезда','Пульсар','Туманность','Галактика','Сверхновая','Квазар'];
 const zoneOf = n => ZONES[Math.min(ZONES.length-1,Math.floor((n-1)/100))];
 const zoneIdx = n => Math.min(ZONES.length-1,Math.floor((n-1)/100));
@@ -109,155 +280,126 @@ function zoneIcon(z,s){
   return `<svg viewBox="0 0 64 64" width="${s}" height="${s}" style="flex:0 0 auto"><g stroke="none">${D[z]}</g></svg>`;
 }
 
-const $ = s => document.querySelector(s);
-
-/* ---------- Звёзды ---------- */
-(function(){const c=$('#stars'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;
-for(let i=0;i<70;i++){x.fillStyle=`rgba(${i%5?'255,255,255':'245,199,106'},${Math.random()*.7+.1})`;x.beginPath();x.arc(Math.random()*c.width,Math.random()*c.height,Math.random()*1.3+.2,0,7);x.fill();}})();
-
-/* ---------- Компоненты ---------- */
-const Core = () => `<svg class="core" viewBox="0 0 200 200"><defs>
-<radialGradient id="g1"><stop offset="0" stop-color="#55C8FF" stop-opacity=".55"/><stop offset="1" stop-color="#55C8FF" stop-opacity="0"/></radialGradient>
-<linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE4A3"/><stop offset="1" stop-color="#E0A23A"/></linearGradient></defs>
-<circle class="halo" cx="100" cy="100" r="96" fill="url(#g1)"/>
-<g class="ring"><ellipse cx="100" cy="100" rx="84" ry="30" fill="none" stroke="#55C8FF" stroke-opacity=".5" stroke-dasharray="4 8"/><circle cx="184" cy="100" r="4" fill="#55C8FF"/></g>
-<g class="coin"><circle cx="100" cy="100" r="52" fill="url(#g2)"/><circle cx="100" cy="100" r="43" fill="none" stroke="#9a6a14" stroke-opacity=".5" stroke-width="2"/>
-<path d="M82 124V76l36 48V76" fill="none" stroke="#7a520e" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></g></svg>`;
-
 function levelOf(u){const b=boostOf(u);const span=b.nextAt!=null?(b.nextAt-b.from):1;
  const pct=b.nextAt!=null?Math.max(0,Math.min(100,Math.round((u.balance-b.from)/span*100))):100;
  return {name:b.level+' · '+zoneOf(b.level),pct:pct,next:b.nextAt!=null?Math.ceil(Math.max(0,b.nextAt-u.balance)):0,nn:b.nextAt!=null?'уровня '+(b.level+1):null}}
 const Avatar = n => `<div class="av">${esc(Array.from(String(n || '?'))[0] || '?')}</div>`;
+const hexLogo='<svg width="26" height="26" viewBox="0 0 24 24"><path d="M12 2l9 5v10l-9 5-9-5V7z" fill="none" stroke="#F5C76A" stroke-width="1.6"/><path d="M9 16V8l6 8V8" fill="none" stroke="#FFE4A3" stroke-width="1.8" stroke-linecap="round"/></svg>';
+const rocketSvg=(cls)=>`<svg class="${cls||''}" viewBox="-30 -17 58 34"><use href="#rk"/></svg>`;
 
+/* ---------- Главная монета с орбитой и ракетой ---------- */
+const ringEl='<ellipse cx="150" cy="112" rx="138" ry="42" fill="none" stroke="#FFD27A" stroke-opacity=".6" stroke-width="1.4" stroke-dasharray="4 7"/>';
+const rocketMove='<g><use href="#rk" transform="scale(1.1)"/><animateMotion dur="18s" repeatCount="indefinite" rotate="auto" path="M12,112 a138,42 0 1,1 276,0 a138,42 0 1,1 -276,0"/></g>';
+const heroSvg=()=>`<svg class="hero-svg" viewBox="0 0 300 230">
+<circle cx="150" cy="112" r="125" fill="url(#gHalo)"/>
+<g clip-path="url(#clBack)"><g transform="rotate(-16 150 112)">${ringEl}${rocketMove}</g></g>
+<g class="coinfloat">
+<circle cx="150" cy="120" r="80" fill="#000" opacity=".4" filter="url(#fBlur)"/>
+<circle cx="150" cy="112" r="78" fill="url(#gRim)"/><circle cx="150" cy="112" r="69" fill="url(#gRim2)"/><circle cx="150" cy="112" r="60" fill="url(#gFace)"/>
+<circle cx="150" cy="112" r="54" fill="none" stroke="#7A520E" stroke-opacity=".4" stroke-width="1.5"/>
+<path d="M129 143V81l42 62V81" fill="none" stroke="#FFEFAE" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" transform="translate(1.5 2.5)" opacity=".9"/>
+<path d="M129 143V81l42 62V81" fill="none" stroke="#6E470A" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M86 92A68 68 0 0 1 128 49" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="3" stroke-linecap="round"/>
+</g>
+<g clip-path="url(#clFront)"><g transform="rotate(-16 150 112)">${ringEl}${rocketMove}</g></g>
+<path d="M214 40L217 51L228 54L217 57L214 68L211 57L200 54L211 51Z" fill="#fff" opacity=".9"><animate attributeName="opacity" values=".35;1;.35" dur="2.6s" repeatCount="indefinite"/></path>
+</svg>`;
+
+/* ---------- Экраны ---------- */
+function miningProg(){const m=state.mining;if(m.status==='run')return Math.max(0,Math.min(100,(1-Math.max(m.endsAt-Date.now(),0)/m.total)*100));return m.status==='ready'?100:0;}
 const Views = {
- home(u){const L=levelOf(u),m=state.mining;
-  return `<div class="top"><div class="logo"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M12 2l9 5v10l-9 5-9-5V7z" fill="none" stroke="#F5C76A" stroke-width="1.6"/><path d="M9 16V8l6 8V8" fill="none" stroke="#FFE4A3" stroke-width="1.8" stroke-linecap="round"/></svg>NEXORA</div><div class="hello">Привет,<b>${esc(u.name)}</b></div></div>
-  <div class="card bal"><small>Ваш баланс</small><div class="num" id="bal">${fmt(u.balance)}</div><small>NEX · внутренние баллы приложения</small>${Core()}</div>
+ home(u){
+  const b=boostOf(u),L=levelOf(u),m=state.mining,zi=zoneIdx(b.level),pr=miningProg();
+  return `<div class="top"><div class="logo">${hexLogo}<span>NEXORA</span></div><div class="lvl-chip">${zoneIcon(zi,22)}<span>Ур. ${b.level}</span></div></div>
+  <div class="hero-wrap">${heroSvg()}<div class="hello">Привет, <b>${esc(u.name)}</b></div><div class="bal num" id="bal">${fmt(u.balance)}</div><div class="muted">NEX · внутренние баллы приложения</div>
+   <div class="chips"><span class="chip gold">+${b.pct}% к майнингу</span><span class="chip">Серия: ${u.streak} дн.</span></div></div>
   <div class="card"><div class="h"><h2>Energy Mining</h2><span class="tag ${m.status==='run'?'on':m.status==='ready'?'ok':''}">${{idle:'Остановлено',run:'Добыча идёт',ready:'Готово к сбору'}[m.status]}</span></div>
-   <div class="timer" id="tm">24:00:00</div><div class="bar"><i id="pb"></i></div>
+   <div class="timer" id="tm">24:00:00</div>
+   <div class="rail"><i id="pb" style="width:${pr}%"></i><svg id="rkm" class="rkm" viewBox="-30 -17 58 34" style="left:${pr}%"><use href="#rk"/></svg></div>
    <button class="btn" id="mb"></button></div>
-  <div class="card"><div class="h"><h2>Lucky Reward</h2><span class="tag ok">Серия: ${u.streak} дн.</span></div>
-   <div class="m"><div class="ico">${svg('bolt')}</div><div class="t"><b>Ежедневная награда</b><span class="muted">${state.lucky?'Возвращайтесь завтра':'Случайная награда от 5 до 50 NEX'}</span></div><button class="btn sm" id="lk" ${state.lucky?'disabled':''}>Забрать</button></div></div>
-  <div class="card"><div class="h"><h2 style="display:flex;align-items:center;gap:8px">${zoneIcon(zoneIdx(boostOf(u).level),28)}Уровень ${L.name}</h2><span class="muted">${L.nn?'до '+L.nn+': '+L.next+' NEX':'Максимум'}</span></div><div class="bar" style="margin:0"><i style="width:${L.pct}%"></i></div></div>
-  <div class="row"><div class="card stat"><b>${fmt(u.earned)}</b><span>Всего заработано</span></div><div class="card stat"><b>${fmt0(boostOf(u).reward)}</b><span>За цикл</span></div><div class="card stat"><b>${fmt(u.refReward)}</b><span>От сети</span></div></div>`},
+  <div class="card"><div class="m">${zoneIcon(zi,46)}<div class="t"><b>Уровень ${L.name}</b><span class="muted">${L.nn?'до '+L.nn+': осталось '+fmt0(L.next)+' NEX':'Максимальный уровень'}</span></div><span class="tag ok">+${b.pct}%</span></div><div class="bar" style="margin-top:12px"><i style="width:${L.pct}%"></i></div></div>
+  <div class="card"><div class="h"><h2>Lucky Reward</h2><span class="tag ok">Серия: ${u.streak} дн.</span></div><div class="m"><div class="ico">${svg('bolt')}</div><div class="t"><b>Ежедневная награда</b><span class="muted">${state.lucky?'Возвращайтесь завтра':'Случайная награда от 5 до 50 NEX'}</span></div><button class="btn sm" id="lk" ${state.lucky?'disabled':''}>Забрать</button></div></div>
+  <div class="row"><div class="card stat"><b>${fmt(u.earned)}</b><span>Всего заработано</span></div><div class="card stat"><b>${fmt0(b.reward)}</b><span>За цикл</span></div><div class="card stat"><b>${fmt(u.refReward)}</b><span>От сети</span></div></div>`},
+
  missions(u){
-  const cur=m=>m.kind==='invites'?u.invited:m.kind==='streak'?u.streak:m.kind==='earned'?u.earned:0;
-  const btn=m=>m.s==='done'?'Готово':(m.link?(m.opened?'Проверить':'Открыть'):(cur(m)>=m.param?'Забрать':'Проверить'));
-  const prog=m=>{if(!m.param)return '';const c=Math.min(cur(m),m.param);return `<div class="mprog"><i style="width:${Math.round(c/m.param*100)}%"></i></div><span class="muted" style="font-size:12px">${fmt0(c)} / ${fmt0(m.param)}</span>`};
-  const row=m=>`<div class="card m"><div class="ico">${svg(m.ic)}</div><div class="t"><b>${m.t}</b><span class="muted">${m.d}</span><div style="margin-top:6px"><span class="rw">+${m.r} NEX</span> <span class="tag ${m.s==='done'?'ok':''}">${{new:'Новое',check:'Проверка…',done:'Выполнено'}[m.s]}</span></div>${m.s==='done'?'':prog(m)}</div>
-  <button class="btn sm" data-m="${m.id}" ${m.s!=='new'?'disabled':''}>${btn(m)}</button></div>`;
-  let out='<div class="top"><h1 style="font-size:20px">Задания</h1></div>',g='';
-  state.missions.forEach(m=>{ if(m.group!==g){g=m.group;out+=`<div class="h"><h2>${g}</h2></div>`} out+=row(m); });
-  return out+'<div class="note">Награда начисляется один раз, условия проверяет сервер. Новые задания появятся скоро.</div>'},
- network(u){return `<div class="top"><h1 style="font-size:20px">Network</h1></div>
-  <div class="card"><b>Приглашайте друзей — это бонус, а не условие</b><div class="muted">Когда друг запустит бота по вашей ссылке и сделает первый сбор майнинга, вы получите +25 NEX, а он +10 NEX. Дальше вы получаете 10% с его наград и 3% с наград его друзей.</div>
-  <div class="link"><span id="ref">t.me/${BOT_USER}?start=ref_${u.id}</span><button class="btn sm" id="cp">Copy Link</button></div>
-  <button class="btn" id="sh" style="margin-top:10px">Поделиться ссылкой</button></div>
-  <div class="row"><div class="card stat"><b>${u.invited}</b><span>Приглашено</span></div><div class="card stat"><b>${fmt(u.refReward)}</b><span>Награды, NEX</span></div></div>
+  const b=boostOf(u);
+  const cur=m=>({invites:u.invited,streak:u.streak,earned:u.earned,mines:u.mines,lucky:u.luckies,level:b.level,refearn:u.refReward})[m.kind]||0;
+  const btnT=m=>m.s==='done'?'Готово':(m.link?(m.opened?'Проверить':'Открыть'):(cur(m)>=m.param?'Забрать':'Проверить'));
+  const row=m=>{const c=Math.min(cur(m),m.param||0);return `<div class="card mis ${m.s}"><div class="m"><div class="ico">${svg(m.ic)}</div><div class="t"><b>${m.t}</b><span class="muted">${m.d}</span></div><button class="btn sm" data-m="${m.id}" ${m.s!=='new'?'disabled':''}>${btnT(m)}</button></div>
+   <div class="mfoot"><span class="rw">+${m.r} NEX</span>${m.param&&m.s!=='done'?`<div class="mprog"><i style="width:${Math.round(c/m.param*100)}%"></i></div><small>${fmt0(c)} / ${fmt0(m.param)}</small>`:`<span class="tag ${m.s==='done'?'ok':''}">${{new:'Новое',check:'Проверка…',done:'Выполнено'}[m.s]}</span>`}</div></div>`};
+  let out=`<div class="top"><h1>Задания</h1></div><div class="card"><div class="intro">${rocketSvg()}<div class="muted">Выполняйте задания и получайте NEX. Награда начисляется один раз, условия проверяет сервер.</div></div></div>`,g='';
+  state.missions.forEach(m=>{if(m.group!==g){g=m.group;out+=`<div class="grp">${g}</div>`}out+=row(m)});
+  return out},
+
+ network(u){return `<div class="top"><h1>Network</h1></div>
+  <div class="card"><div class="intro">${rocketSvg()}<div><b style="font-size:14px">Приглашайте друзей</b><div class="muted">Это бонус, а не условие: вы зарабатываете и сами.</div></div></div>
+   <div class="linkbox"><span id="ref">t.me/${BOT_USER}?start=ref_${u.id}</span><button class="btn sm" id="cp">Copy</button></div>
+   <button class="btn" id="sh">Поделиться ссылкой</button></div>
+  <div class="row two"><div class="card stat"><b>${u.invited}</b><span>Приглашено</span></div><div class="card stat"><b>${fmt(u.refReward)}</b><span>Награды, NEX</span></div></div>
+  <div class="card"><div class="h"><h2>Как это работает</h2></div>
+   <div class="step"><i>1</i><div>Друг запускает бота по вашей ссылке</div></div>
+   <div class="step"><i>2</i><div>Он делает первый сбор майнинга: вы получаете +25 NEX, он +10 NEX</div></div>
+   <div class="step"><i>3</i><div>Дальше вы получаете 10% с его наград и 3% с наград его друзей</div></div></div>
   <div class="card"><div class="h"><h2>Уровни сети</h2></div>
-  <div class="m" style="margin-bottom:12px"><div class="ico num" style="font-size:14px;color:var(--gold)">10%</div><div class="t"><b>Первый уровень</b><span class="muted">${u.l1} пользователей</span></div></div>
-  <div class="m"><div class="ico num" style="font-size:14px;color:var(--gold)">3%</div><div class="t"><b>Второй уровень</b><span class="muted">${u.l2} пользователей</span></div></div></div>`},
+   <div class="lvlrow"><div class="pct">10%</div><div class="t"><b>Первый уровень</b><span class="muted">${u.l1} пользователей</span></div></div>
+   <div class="lvlrow"><div class="pct">3%</div><div class="t"><b>Второй уровень</b><span class="muted">${u.l2} пользователей</span></div></div></div>`},
+
  ranking(u){
-  const t=state.top.slice();
-  while(t.length<3) t.push({name:'—',earned:0,me:false,empty:true});
-  const p=i=>`<div class="p${i+1}">${Avatar(t[i].name)}<b>${esc(t[i].name)}</b><small>${t[i].empty?'':fmt(t[i].earned)}</small></div>`;
+  const t=state.top.slice();while(t.length<3)t.push({name:'—',earned:0,empty:true});
+  const pc=(i,cls,n)=>`<div class="pc ${cls}">${Avatar(t[i].name)}<b>${esc(t[i].name)}</b><small>${t[i].empty?'':fmt(t[i].earned)}</small><div class="ped">${n}</div></div>`;
   const rest=t.slice(3).filter(r=>!r.empty);
-  return `<div class="top"><h1 style="font-size:20px">Рейтинг</h1></div>
-  ${state.topLoaded?'':'<div class="note">Загрузка…</div>'}
-  <div class="pod">${p(1)}${p(0)}${p(2)}</div>
-  ${rest.length?`<div class="card">${rest.map((r,i)=>`<div class="rk ${r.me?'me':''}"><span class="n">${i+4}</span>${Avatar(r.name)}<b style="flex:1">${esc(r.name)}</b><span class="rw">${fmt(r.earned)} NEX</span></div>`).join('')}</div>`:''}
-  <div class="card me-bar m"><span class="n num" style="color:var(--gold)">${state.rank||'—'}</span>${Avatar(u.name)}<b style="flex:1">Вы</b><span class="rw">${fmt(u.earned)} NEX</span></div>`},
+  return `<div class="top"><h1>Рейтинг</h1></div>${state.topLoaded?'':'<div class="note">Загрузка…</div>'}
+  <div class="pod">${pc(1,'p2',2)}${pc(0,'p1',1)}${pc(2,'p3',3)}</div>
+  ${rest.length?`<div>${rest.map((r,i)=>`<div class="rk ${r.me?'me':''}"><span class="n">${i+4}</span>${Avatar(r.name)}<b>${esc(r.name)}</b><span class="rw">${fmt(r.earned)}</span></div>`).join('')}</div>`:''}
+  <div class="rk me"><span class="n">${state.rank||'—'}</span>${Avatar(u.name)}<b>Вы</b><span class="rw">${fmt(u.earned)}</span></div>`},
+
  wallet(u){
-  const b=boostOf(u),L=levelOf(u),total=b.levels||1000,pages=Math.ceil(total/10),lv=state.levels;
-  let page=state.lvPage==null?Math.floor((b.level-1)/10):state.lvPage;
-  page=Math.max(0,Math.min(pages-1,page));
+  const b=boostOf(u),L=levelOf(u),zi=zoneIdx(b.level),total=b.levels||1000,pages=Math.ceil(total/10),lv=state.levels;
+  let page=state.lvPage==null?Math.floor((b.level-1)/10):state.lvPage;page=Math.max(0,Math.min(pages-1,page));
   let rows='<div class="note">Загрузка уровней…</div>';
   if(lv){rows='';for(let k=0;k<10;k++){const i=page*10+k;if(i>=lv.length)break;const n=i+1,cur=n===b.level,got=n<b.level;
    rows+=`<div class="lv ${cur?'on':got?'ok':''}"><span class="ln">${n}</span><span class="lz">${zoneIcon(zoneIdx(n),28)}</span><span class="lt">от ${fmt0(lv[i][0])} NEX</span><span class="lr">+${fmt(lv[i][1])}</span></div>`;}}
-  return `<div class="top"><h1 style="font-size:20px">Wallet</h1></div>
-  <div class="card hero" style="--zc:${ZCOL[zoneIdx(b.level)]}"><div class="emblem">${zoneIcon(zoneIdx(b.level),92)}</div><small class="muted">Ваш баланс</small><div class="num" style="font-size:38px">${fmt(u.balance)}</div><small class="muted">NEX · внутренние баллы приложения</small>
-   <div class="chips"><span class="chip">Уровень ${b.level} / ${total}</span><span class="chip">${zoneOf(b.level)}</span><span class="chip gold">+${b.pct}% к майнингу</span></div>
-   <div class="muted" style="margin-top:12px">Награда за цикл: <b style="color:#FFE4A3">${fmt(b.reward)} NEX</b></div>
+  return `<div class="top"><h1>Wallet</h1></div>
+  <div class="card hero" style="--zc:${ZCOL[zi]}"><div class="emblem">${zoneIcon(zi,92)}</div><div class="muted">Ваш баланс</div><div class="bal num" style="font-size:38px">${fmt(u.balance)}</div><div class="muted">NEX · внутренние баллы приложения</div>
+   <div class="chips2"><span class="chip2">Уровень ${b.level} / ${total}</span><span class="chip2">${zoneOf(b.level)}</span><span class="chip2 gold">+${b.pct}% к майнингу</span></div>
+   <div class="muted" style="margin-top:12px">Награда за цикл: <b style="color:var(--g1)">${fmt(b.reward)} NEX</b></div>
    <div class="bar" style="margin:10px 0 6px"><i style="width:${L.pct}%"></i></div>
-   <div class="muted" style="font-size:13px">${b.nextAt!=null?`До уровня ${b.level+1}: осталось ${fmt0(Math.max(0,b.nextAt-u.balance))} NEX (награда вырастет до ${fmt(b.nextReward)})`:'Достигнут максимальный уровень'}</div></div>
-  <div class="card"><div class="h"><h2>Путь по галактике</h2><span class="muted">${zoneOf(b.level)}</span></div><div class="zones">${ZONES.map((nm,i)=>`<div class="zn ${i===zoneIdx(b.level)?'on':i<zoneIdx(b.level)?'ok':'lock'}" style="--zc:${ZCOL[i]}">${zoneIcon(i,52)}<b>${nm}</b><span>${i*100+1}–${(i+1)*100}</span></div>`).join('')}</div></div>
+   <div class="muted" style="font-size:12.5px">${b.nextAt!=null?`До уровня ${b.level+1}: осталось ${fmt0(Math.max(0,b.nextAt-u.balance))} NEX (награда вырастет до ${fmt(b.nextReward)})`:'Достигнут максимальный уровень'}</div></div>
+  <div class="card"><div class="h"><h2>Путь по галактике</h2><span class="muted">${zoneOf(b.level)}</span></div><div class="zones">${ZONES.map((nm,i)=>`<div class="zn ${i===zi?'on':i<zi?'ok':'lock'}" style="--zc:${ZCOL[i]}">${zoneIcon(i,52)}<b>${nm}</b><span>${i*100+1}–${(i+1)*100}</span></div>`).join('')}</div></div>
   <div class="card"><div class="h"><h2>Уровни</h2><span class="muted">${page*10+1}–${Math.min(total,page*10+10)}</span></div>
    <div class="pager"><button data-lv="prev" ${page<=0?'disabled':''}>‹</button><span class="pill">${page+1} / ${pages}</span><button data-lv="next" ${page>=pages-1?'disabled':''}>›</button></div>
-   <div class="muted" style="text-align:center;margin-bottom:10px;font-size:13px">Награда за цикл майнинга растёт вместе с уровнем</div>
+   <div class="muted" style="text-align:center;margin-bottom:10px;font-size:12.5px">Награда за цикл майнинга растёт вместе с уровнем</div>
    ${rows}
    <button class="btn" data-lv="me" style="margin-top:12px">К моему уровню</button></div>
   <div class="card"><div class="h"><h2>Токен в кошельке</h2><span class="tag">Скоро</span></div>
-   <div class="muted">После запуска токена NEX к бонусу за баланс добавится бонус за токены на подключённом кошельке. Подключение кошелька и условия появятся вместе с запуском токена, сроки и детали объявим в канале.</div>
-   <button class="btn" style="margin-top:10px" disabled>Подключить кошелёк</button>
-   <div style="margin-top:10px"><a id="nl" style="color:var(--cyan)">Новости в канале</a></div></div>`},
- profile(u){const L=levelOf(u);
-  return `<div class="top"><h1 style="font-size:20px">Профиль</h1></div>
-  <div class="card" style="text-align:center">${Avatar(u.name).replace('class="av"','class="av" style="width:72px;height:72px;font-size:28px"')}<h2 style="font-size:18px">${esc(u.name)}</h2><div class="muted">Telegram ID: ${u.id}</div><div class="muted">В NEXORA с ${u.joined}</div></div>
-  <div class="card"><div class="h"><h2>Уровень ${L.name}</h2><span class="muted">${L.nn?'до '+L.nn+': '+L.next+' NEX':''}</span></div><div class="bar"><i style="width:${L.pct}%"></i></div>
-  <div class="muted">Зона: ${zoneOf(boostOf(u).level)}</div></div>
-  <div class="row"><div class="card stat"><b>${fmt(u.earned)}</b><span>Заработано</span></div><div class="card stat"><b>${u.invited}</b><span>Приглашено</span></div><div class="card stat"><b>${u.streak}</b><span>Дней подряд</span></div></div>`}
+   <div class="intro">${rocketSvg()}<div class="muted">После запуска токена NEX к бонусу за баланс добавится бонус за токены на подключённом кошельке. Подключение кошелька и условия появятся вместе с запуском токена, сроки и детали объявим в канале.</div></div>
+   <button class="btn" style="margin-top:12px" disabled>Подключить кошелёк</button>
+   <button class="btn ghost" id="nl" style="margin-top:10px">Новости в канале</button></div>`},
+
+ profile(u){const b=boostOf(u),L=levelOf(u),zi=zoneIdx(b.level);
+  return `<div class="top"><h1>Профиль</h1></div>
+  <div class="card hero" style="--zc:${ZCOL[zi]}">${Avatar(u.name).replace('class="av"','class="av big"')}<h2 style="font-size:18px">${esc(u.name)}</h2><div class="muted">Telegram ID: ${u.id}</div><div class="muted">В NEXORA с ${esc(u.joined)}</div>
+   <div class="chips2"><span class="chip2 gold">Уровень ${b.level}</span><span class="chip2">${zoneOf(b.level)}</span></div></div>
+  <div class="card"><div class="m">${zoneIcon(zi,46)}<div class="t"><b>Уровень ${L.name}</b><span class="muted">${L.nn?'до '+L.nn+': '+fmt0(L.next)+' NEX':'Максимум'}</span></div></div><div class="bar" style="margin-top:12px"><i style="width:${L.pct}%"></i></div></div>
+  <div class="row two"><div class="card stat"><b>${fmt(u.earned)}</b><span>Заработано</span></div><div class="card stat"><b>${u.invited}</b><span>Приглашено</span></div><div class="card stat"><b>${u.streak}</b><span>Дней подряд</span></div><div class="card stat"><b>${u.mines}</b><span>Сборов майнинга</span></div></div>
+  <button class="btn ghost" id="pch" style="margin-bottom:10px">Наш канал</button><button class="btn" id="psh">Пригласить друга</button>`}
 };
 
 /* ---------- Анимации наград ---------- */
 function reward(amount){
   for(let i=0;i<22;i++){const s=document.createElement('i');s.className='spark';const a=Math.random()*6.28,d=80+Math.random()*120;
    s.style.setProperty('--x',Math.cos(a)*d+'px');s.style.setProperty('--y',Math.sin(a)*d+'px');document.body.appendChild(s);setTimeout(()=>s.remove(),1000);}
-  const p=document.createElement('div');p.className='pop';p.innerHTML=`<div class="box"><div class="muted">Награда получена</div><div class="num">+${amount} NEX</div></div>`;
-  p.onclick=()=>p.remove();document.body.appendChild(p);setTimeout(()=>p.remove(),1800);
+  const p=document.createElement('div');p.className='pop';p.innerHTML=`<div class="box">${rocketSvg()}<div class="muted">Награда получена</div><span class="num">+${fmt0(amount)} NEX</span></div>`;
+  p.onclick=()=>p.remove();document.body.appendChild(p);setTimeout(()=>p.remove(),1900);
   if(tg&&tg.HapticFeedback)try{tg.HapticFeedback.notificationOccurred('success')}catch(e){}
   addBalance(amount);
 }
 function addBalance(a){const u=state.user,from=u.balance;u.balance+=a;u.earned+=a;const t0=performance.now();
   (function f(t){const k=Math.min((t-t0)/900,1),el=$('#bal');if(el)el.textContent=fmt(from+(u.balance-from)*k);if(k<1)requestAnimationFrame(f)})(t0);}
 
-/* ---------- Космическое оформление ---------- */
-(function(){const st=document.createElement('style');st.textContent=`
-@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-@keyframes nebula{from{background-position:0% 0%,100% 0%,50% 100%,0 0}to{background-position:25% 18%,75% 25%,45% 85%,0 0}}
-@keyframes shoot{0%{transform:translate(0,0) rotate(24deg);opacity:0}4%{opacity:.9}14%{transform:translate(120vw,55vw) rotate(24deg);opacity:0}100%{opacity:0}}
-html,body{background:radial-gradient(900px 520px at 85% -8%,rgba(85,200,255,.20),transparent 62%),radial-gradient(760px 520px at -10% 32%,rgba(140,90,255,.17),transparent 62%),radial-gradient(900px 640px at 50% 112%,rgba(245,199,106,.11),transparent 62%),#050a1a !important;background-size:130% 130%,130% 130%,150% 150%,auto !important;animation:nebula 45s ease-in-out infinite alternate}
-body::after{content:"";position:fixed;top:9%;left:-14%;width:130px;height:2px;background:linear-gradient(90deg,transparent,#fff);pointer-events:none;opacity:0;animation:shoot 11s linear 3s infinite}
-#app.anim>*{animation:rise .45s ease both}
-#app.anim>*:nth-child(2){animation-delay:.05s}#app.anim>*:nth-child(3){animation-delay:.1s}#app.anim>*:nth-child(4){animation-delay:.15s}#app.anim>*:nth-child(5){animation-delay:.2s}#app.anim>*:nth-child(n+6){animation-delay:.25s}
-.card{background:linear-gradient(160deg,rgba(26,44,92,.80),rgba(11,21,46,.84)) !important;border:1px solid rgba(120,165,255,.18) !important;box-shadow:0 10px 30px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.07)}
-.hero{text-align:center}
-.top h1,.h h2{background:linear-gradient(90deg,#FFE4A3,#9ED8FF);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.btn{transition:transform .12s ease,filter .2s}.btn:active{transform:scale(.97)}
-.btn:not(:disabled){box-shadow:0 8px 24px rgba(245,199,106,.25)}
-.bar i{box-shadow:0 0 12px rgba(85,200,255,.55)}
-.num{font-variant-numeric:tabular-nums;text-shadow:0 0 26px rgba(245,199,106,.30)}
-.mprog{height:6px;border-radius:6px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:8px}
-.mprog i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#55C8FF,#F5C76A);box-shadow:0 0 10px rgba(85,200,255,.5)}
-.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:12px}
-.chip{padding:6px 12px;border-radius:999px;background:rgba(85,200,255,.12);border:1px solid rgba(85,200,255,.32);font-size:12px;font-weight:700}
-.chip.gold{background:rgba(245,199,106,.14);border-color:rgba(245,199,106,.55);color:#FFE4A3}
-.pager{display:flex;justify-content:center;align-items:center;gap:14px;margin:6px 0 10px}
-.pager button{width:48px;height:40px;border-radius:12px;border:0;font-size:20px;font-weight:800;background:linear-gradient(180deg,#FFE4A3,#E0A23A);color:#4a3206;box-shadow:0 6px 16px rgba(245,199,106,.25)}
-.pager button:disabled{background:rgba(255,255,255,.12);color:rgba(255,255,255,.35);box-shadow:none}
-.pager .pill{padding:9px 20px;border-radius:12px;background:rgba(5,10,26,.65);border:1px solid rgba(85,200,255,.38);font-weight:800}
-.lv{display:flex;align-items:center;gap:10px;padding:12px 14px;margin-bottom:8px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid rgba(120,165,255,.18)}
-.lv .ln{width:42px;font-weight:800;color:#9ED8FF}
-.lv .lt{flex:1;font-weight:700}
-.lv .lr{font-weight:800;color:#F5C76A}
-.lv.ok{opacity:.55}
-.lv .lz{display:flex}
-.emblem{display:flex;justify-content:center;margin:2px 0 8px;filter:drop-shadow(0 0 16px var(--zc,#55C8FF))}
-.zones{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 10px;position:relative;scrollbar-width:none}
-.zones::-webkit-scrollbar{display:none}
-.zn{flex:0 0 92px;text-align:center;padding:10px 6px;border-radius:16px;border:1px solid rgba(120,165,255,.2);background:rgba(255,255,255,.03)}
-.zn b{display:block;font-size:12px;margin-top:6px}
-.zn span{font-size:11px;opacity:.7}
-.zn.on{border-color:var(--zc);box-shadow:0 0 18px var(--zc);background:rgba(255,255,255,.07)}
-.zn.lock{filter:grayscale(1);opacity:.45}
-.lv.on{background:linear-gradient(90deg,rgba(85,200,255,.24),rgba(245,199,106,.20));border-color:rgba(245,199,106,.75);box-shadow:0 0 20px rgba(245,199,106,.28)}
-#nav button{font-size:10.5px;padding-left:2px;padding-right:2px;transition:transform .15s}
-#nav button.on svg{filter:drop-shadow(0 0 7px rgba(245,199,106,.75))}
-#nav button:active{transform:scale(.93)}
-`;document.head.appendChild(st)})();
-function animate(){const ap=$('#app');ap.classList.remove('anim');void ap.offsetWidth;ap.classList.add('anim');}
-
 /* ---------- Рендер и события ---------- */
-function resync(){ api.me().then(()=>{animate();render()}).catch(()=>{}); }
+function animate(){const ap=$('#app');ap.classList.remove('anim');void ap.offsetWidth;ap.classList.add('anim');}
+function resync(){ api.me().then(()=>render()).catch(()=>{}); }
 function render(){
   $('#app').innerHTML=Views[state.tab](state.user);
   $('#nav').innerHTML=['home','missions','network','ranking','wallet','profile'].map(k=>`<button data-t="${k}" class="${state.tab===k?'on':''}">${svg(k)}${{home:'Home',missions:'Missions',network:'Network',ranking:'Ranking',wallet:'Wallet',profile:'Profile'}[k]}</button>`).join('');
@@ -277,6 +419,14 @@ function render(){
       if(e.message==='already') resync(); else notify(errText(e.message));
     }
   });
+  if(state.tab==='network'){
+    $('#cp').onclick=e=>{try{navigator.clipboard.writeText(refLink())}catch(x){}e.target.textContent='Готово'};
+    $('#sh').onclick=()=>openLink('https://t.me/share/url?url='+encodeURIComponent(refLink())+'&text='+encodeURIComponent('Фарми NEX в NEXORA 🚀'));
+  }
+  if(state.tab==='profile'){
+    $('#pch').onclick=()=>openLink(CHANNEL_URL);
+    $('#psh').onclick=()=>openLink('https://t.me/share/url?url='+encodeURIComponent(refLink())+'&text='+encodeURIComponent('Фарми NEX в NEXORA 🚀'));
+  }
   if(state.tab==='wallet'){
     $('#nl').onclick=()=>openLink(CHANNEL_URL);
     const zs=document.querySelector('.zones'),zo=document.querySelector('.zn.on');if(zs&&zo)zs.scrollLeft=zo.offsetLeft-zs.clientWidth/2+zo.clientWidth/2;
@@ -287,32 +437,26 @@ function render(){
       render();
     });
   }
-  if(state.tab==='network'){
-    $('#cp').onclick=e=>{try{navigator.clipboard.writeText(refLink())}catch(x){}e.target.textContent='Скопировано'};
-    $('#sh').onclick=()=>{
-      const url='https://t.me/share/url?url='+encodeURIComponent(refLink())+'&text='+encodeURIComponent('Фарми NEX в NEXORA 🚀');
-      openLink(url);
-    };
-  }
 }
 function bindHome(){
   const m=state.mining,mb=$('#mb');
-  mb.textContent={idle:'Start Mining',run:'Добыча идёт…',ready:'Claim '+fmt0(boostOf(state.user).reward)+' NEX'}[m.status];mb.disabled=m.status==='run';
+  mb.textContent={idle:'Start Mining',run:'Добыча идёт…',ready:'Забрать '+fmt0(boostOf(state.user).reward)+' NEX'}[m.status];mb.disabled=m.status==='run';
   mb.onclick=async()=>{try{if(m.status==='idle'){await api.startMining();render()}
     else if(m.status==='ready'){const r=await api.claimMining();render();reward(r.amount)}}catch(e){resync()}};
   $('#lk').onclick=async()=>{try{const r=await api.claimLucky();render();reward(r.amount)}catch(e){resync()}};
   tick();
 }
 function tick(){
-  const m=state.mining,tm=$('#tm'),pb=$('#pb');if(!tm)return;
+  const m=state.mining,tm=$('#tm'),pb=$('#pb'),rk=$('#rkm');if(!tm)return;
   let left=m.status==='run'?Math.max(m.endsAt-Date.now(),0):m.status==='ready'?0:m.total;
   if(m.status==='run'&&left===0){m.status='ready';render();return}
   const s=Math.ceil(left/1000),p=n=>String(n).padStart(2,'0');
   tm.textContent=`${p(s/3600|0)}:${p(s%3600/60|0)}:${p(s%60)}`;
-  pb.style.width=(m.status==='idle'?0:(1-left/m.total)*100)+'%';
+  const pr=m.status==='idle'?0:(1-left/m.total)*100;
+  pb.style.width=pr+'%';if(rk)rk.style.left=pr+'%';
 }
 setInterval(tick,1000);
 
-api.me().then(()=>render()).catch(()=>{
-  $('#app').innerHTML='<div class="card" style="margin:40px 16px;text-align:center"><b>Не удалось загрузить данные</b><div class="muted">Откройте приложение через бота в Telegram или подождите минуту и обновите.</div></div>';
+api.me().then(()=>{animate();render()}).catch(()=>{
+  $('#app').innerHTML='<div class="card" style="margin:40px 0;text-align:center"><b>Не удалось загрузить данные</b><div class="muted">Откройте приложение через бота в Telegram или подождите минуту и обновите.</div></div>';
 });
