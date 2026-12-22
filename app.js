@@ -128,6 +128,42 @@ h2{margin:0;font:800 15px/1.2 var(--fd);color:var(--g1)}
 .pop .box svg{width:90px;height:50px;filter:drop-shadow(0 0 10px rgba(255,170,60,.8))}
 .pop .num{font-size:40px;display:block;margin-top:4px}
 .spark{position:fixed;left:50%;top:50%;width:6px;height:6px;border-radius:50%;background:#FFE08A;z-index:51;pointer-events:none;box-shadow:0 0 8px #F5C76A;animation:spark 1s ease-out forwards}
+#nav button{font-size:9px;gap:4px}
+#nav button svg{width:20px;height:20px}
+.hdr-r{display:flex;align-items:center;gap:8px}
+.help{width:30px;height:30px;border-radius:50%;border:1px solid rgba(245,199,106,.5);background:rgba(60,46,18,.7);color:var(--g1);font:800 14px var(--fb);padding:0}
+.event{background:linear-gradient(160deg,#2a2010,#120e0a) padding-box,linear-gradient(135deg,#FFE7A6,#C98B1E,#FFE7A6) border-box}
+.coinwrap{perspective:900px;height:215px;display:flex;align-items:center;justify-content:center;position:relative;margin:4px 0 2px}
+.coinarc{position:relative;width:150px;height:150px}
+.coin3d{position:relative;width:150px;height:150px;transform-style:preserve-3d;-webkit-transform-style:preserve-3d}
+.face{position:absolute;inset:0;border-radius:50%;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;align-items:center;justify-content:center;font:800 58px var(--fd);color:#FFE9A8;text-shadow:0 2px 0 rgba(0,0,0,.35)}
+.face.red{background:radial-gradient(circle at 35% 30%,#ff9a9a,#d1202f 55%,#76091a);box-shadow:inset 0 0 0 8px #E8B246,inset 0 0 0 12px rgba(0,0,0,.28),0 0 44px rgba(255,70,70,.45)}
+.face.blue{transform:rotateX(180deg);background:radial-gradient(circle at 35% 30%,#a0d2ff,#1f6fe0 55%,#0a2c78);box-shadow:inset 0 0 0 8px #E8B246,inset 0 0 0 12px rgba(0,0,0,.28),0 0 44px rgba(70,140,255,.45)}
+.coinshadow{position:absolute;bottom:8px;left:50%;width:110px;height:16px;margin-left:-55px;border-radius:50%;background:radial-gradient(rgba(0,0,0,.55),transparent 70%)}
+.toss{animation:toss 1.9s cubic-bezier(.3,.1,.3,1)}
+@keyframes toss{0%{transform:translateY(0) scale(1)}45%{transform:translateY(-120px) scale(1.2)}100%{transform:translateY(0) scale(1)}}
+.sides{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.sidebtn{border:0;border-radius:16px;padding:16px 8px;font:800 14px var(--fb);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 8px 20px rgba(0,0,0,.4);transition:transform .12s}
+.sidebtn:active{transform:scale(.97)}.sidebtn:disabled{opacity:.45}
+.sidebtn.red{background:linear-gradient(180deg,#f0525e,#a3121f)}
+.sidebtn.blue{background:linear-gradient(180deg,#4d95ff,#1646b0)}
+.stakeinput{width:100%;border-radius:14px;border:1.5px solid rgba(245,199,106,.5);background:rgba(0,0,0,.4);color:var(--g1);font:800 22px var(--fd);text-align:center;padding:12px;outline:none}
+.qchips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0 4px}
+.qchip{border:1px solid rgba(245,199,106,.4);background:rgba(60,46,18,.55);color:var(--g1);border-radius:999px;padding:7px 12px;font:800 12px var(--fb)}
+.pot{text-align:center;margin:6px 0}.pot b{display:block;font:800 30px var(--fd)}
+.hist{display:flex;gap:6px;justify-content:center;margin-top:12px;min-height:14px}.hist i{width:12px;height:12px;border-radius:50%}.hist i.red{background:#e0303e}.hist i.blue{background:#3f86ff}
+.msg{text-align:center;font-weight:800;margin:8px 0;min-height:22px}.msg.win{color:#9BE7A0}.msg.lose{color:#ff8a8a}
+.modal.top{z-index:75}
+.modal{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.72);display:flex;align-items:flex-end;justify-content:center}
+.sheet{width:100%;max-width:520px;max-height:88vh;overflow:auto;border-radius:26px 26px 0 0;padding:20px 18px calc(22px + env(safe-area-inset-bottom));border:1.5px solid rgba(245,199,106,.55);border-bottom:0;background:linear-gradient(180deg,#1b1610,#0d0b12);animation:sheetin .3s ease both}
+@keyframes sheetin{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.sh-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.x{border:0;background:rgba(255,255,255,.08);color:var(--g1);width:34px;height:34px;border-radius:50%;font-size:16px;padding:0}
+.doc h3{margin:16px 0 6px;font:800 13px var(--fd);color:var(--g2)}.doc p{margin:0 0 8px;font-size:13.5px;line-height:1.5;color:#d8cdb0}
+.dots{display:flex;gap:6px;justify-content:center;margin:14px 0}.dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.2)}.dots i.on{background:var(--g2);width:20px;border-radius:6px}
+.slide{text-align:center;padding:6px 4px}.slide svg.big{width:130px;height:74px;filter:drop-shadow(0 0 12px rgba(255,170,60,.7))}
+.slide h2{font-size:18px;margin:10px 0 8px}.slide p{margin:0;font-size:14px;line-height:1.55;color:#d8cdb0}
+.linkbtn{background:none;border:0;color:var(--cy);font:700 12.5px var(--fb);padding:6px}
 `;
 (function(){
   document.querySelectorAll('link[rel="stylesheet"]').forEach(l=>{ if((l.getAttribute('href')||'').indexOf('fonts.googleapis')<0) l.remove(); });
@@ -174,6 +210,14 @@ const ERR = {
   low_refearn: 'С сети пока заработано меньше нужного. Приглашайте друзей.',
   check_failed: 'Не удалось проверить подписку. Попробуйте позже.',
   not_ready: 'Майнинг ещё не завершён.',
+  not_today: 'Условие на сегодня ещё не выполнено.',
+  casino_off: 'Мини-игра временно недоступна.',
+  bad_stake: 'Ставка должна быть не меньше 10 NEX.',
+  no_funds: 'Недостаточно NEX для такой ставки.',
+  open_pot: 'Сначала заберите или разыграйте текущий банк.',
+  no_pot: 'Сейчас нет банка для продолжения.',
+  slow_down: 'Слишком много запросов, подождите секунду.',
+  banned: 'Аккаунт заблокирован.',
   already: 'Это уже выполнено.'
 };
 const errText = m => ERR[m] || 'Что-то пошло не так. Попробуйте ещё раз через минуту.';
@@ -199,22 +243,33 @@ function applyServer(s){
   const u = state.user || {};
   u.name = s.name; u.id = s.id; u.balance = s.balance; u.earned = s.earned; u.streak = s.streak;
   u.boost = s.boost; u.invited = s.invited; u.l1 = s.l1; u.l2 = s.l2; u.refReward = s.refReward; u.joined = s.joined;
-  u.mines = s.mines || 0; u.luckies = s.luckies || 0;
+  u.mines = s.mines || 0; u.luckies = s.luckies || 0; u.mineToday = !!s.mineToday; u.notify = s.notify !== false;
   state.user = u;
   state.mining.status = s.mining.status;
   state.mining.endsAt = s.mining.endsAt;
   state.lucky = s.lucky;
-  state.missions.forEach(m => { if (s.missionsDone.indexOf(m.id) > -1) m.s = 'done'; });
+  state.event = s.event || null;
+  state.features = s.features || {casino:false,daily:false};
+  if (s.flip) { state.fl.pot = s.flip.pot; state.fl.streak = s.flip.streak; }
+  const dd = s.dailyDone || [];
+  state.missions.forEach(m => {
+    if (m.daily) m.s = dd.indexOf(m.id) > -1 ? 'done' : 'new';
+    else if (s.missionsDone.indexOf(m.id) > -1) m.s = 'done';
+  });
 }
 function applyDelta(s){
   const u = state.user;
-  if (s.balance != null) { u.balance = s.balance; u.earned = s.earned; }
+  if (s.balance != null) u.balance = s.balance;
+  if (s.earned != null) u.earned = s.earned;
   if (s.streak != null) u.streak = s.streak;
   if (s.boost) u.boost = s.boost;
   if (s.mines != null) u.mines = s.mines;
   if (s.luckies != null) u.luckies = s.luckies;
+  if (s.mineToday != null) u.mineToday = s.mineToday;
   if (s.mining) { state.mining.status = s.mining.status; state.mining.endsAt = s.mining.endsAt; }
   if (s.lucky != null) state.lucky = s.lucky;
+  if (s.flip) { state.fl.pot = s.flip.pot; state.fl.streak = s.flip.streak; }
+  if (s.pot != null) { state.fl.pot = s.pot; state.fl.streak = s.streak || 0; }
   if (s.done) { const m = state.missions.find(x => x.id === s.done); if (m) m.s = 'done'; }
 }
 const api = {
@@ -223,15 +278,23 @@ const api = {
   claimMining: () => call('/api/mining/claim'),
   claimLucky: () => call('/api/lucky'),
   completeMission: id => call('/api/mission', { id: id }),
+  flipStart: (stake, side) => call('/api/flip/start', { stake: stake, side: side }),
+  flipNext: side => call('/api/flip/next', { side: side }),
+  flipCash: () => call('/api/flip/cash'),
+  settings: notify => call('/api/settings', { notify: notify }),
   async levels(){ const s = await call('/api/levels'); state.levels = s.levels; return s; },
   async top(){ const s = await call('/api/top'); state.top = s.top; state.rank = s.rank; state.topLoaded = true; return s; }
 };
 
 /* ---------- Задания ---------- */
-const M = (id,ic,t,d,r,group,kind,param,link)=>({id:id,ic:ic,t:t,d:d,r:r,s:'new',group:group,kind:kind,param:param,link:link});
+const M = (id,ic,t,d,r,group,kind,param,link)=>({id:id,ic:ic,t:t,d:d,r:r,s:'new',group:group,kind:kind,param:param,link:link,daily:id>=100});
 const state = { tab:'home', user:null, mining:{status:'idle',endsAt:0,total:864e5}, lucky:false,
-  top:[], rank:0, topLoaded:false, levels:null, lvPage:null, busy:false, navTab:null,
+  top:[], rank:0, topLoaded:false, levels:null, lvPage:null, busy:false, navTab:null, features:{casino:false,daily:false}, event:null,
+  fl:{stake:100,pot:0,streak:0,rot:0,hist:[],msg:'',win:null,flipping:false,side:null},
   missions:[
+    M(101,'cal','Ежедневный вход','Заходите каждый день',5,'Ежедневные','checkin',1),
+    M(102,'bolt','Lucky Reward сегодня','Заберите ежедневную награду',10,'Ежедневные','luckytoday',1),
+    M(103,'bolt','Собрать майнинг сегодня','Заберите награду за цикл',15,'Ежедневные','minetoday',1),
     M(1,'send','Подписаться на канал','Новости и обновления NEXORA',30,'Основные',null,0,CHANNEL_URL),
     M(2,'network','Пригласить друга','Друг запустил бота по вашей ссылке',20,'Друзья','invites',1),
     M(3,'network','Пригласить 3 друзей','Растите свою сеть',60,'Друзья','invites',3),
@@ -259,6 +322,7 @@ const I = {
   ranking:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/>',
   wallet:'<path d="M3 7a2 2 0 0 1 2-2h13v4"/><path d="M3 7v10a2 2 0 0 0 2 2h14a1 1 0 0 0 1-1v-3"/><path d="M21 9h-5a2 2 0 0 0 0 4h5z"/>',
   profile:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+  casino:'<circle cx="12" cy="12" r="9"/><path d="M9 16V8l6 8V8"/>',
   send:'<path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/>',
   bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>', cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/>'
 };
@@ -317,13 +381,15 @@ const heroSvg=()=>`<svg class="hero-svg" viewBox="0 0 300 230">
 
 /* ---------- Экраны ---------- */
 function miningProg(){const m=state.mining;if(m.status==='run')return Math.max(0,Math.min(100,(1-Math.max(m.endsAt-Date.now(),0)/m.total)*100));return m.status==='ready'?100:0;}
+const eventCard=ev=>{if(!ev)return '';const left=Math.max(0,ev.endsAt-Date.now()),d=Math.floor(left/864e5),h=Math.floor(left%864e5/36e5),mn=Math.floor(left%36e5/6e4);
+  return `<div class="card event"><div class="h"><h2>${esc(ev.title)}</h2><span class="tag ok">${d?d+'д ':''}${h}ч ${mn}м</span></div><div class="muted">${esc(ev.body)}</div></div>`};
 function homeHero(u){const b=boostOf(u);
-  return `<div class="top"><div class="logo">${hexLogo}<span>NEXORA</span></div><div class="lvl-chip" id="lvlchip">${zoneIcon(zoneIdx(b.level),22)}<span>Ур. ${b.level}</span></div></div>
+  return `<div class="top"><div class="logo">${hexLogo}<span>NEXORA</span></div><div class="hdr-r"><button class="help" id="hb">?</button><div class="lvl-chip" id="lvlchip">${zoneIcon(zoneIdx(b.level),22)}<span>Ур. ${b.level}</span></div></div></div>
   <div class="hero-wrap">${heroSvg()}<div class="hello">Привет, <b>${esc(u.name)}</b></div><div class="bal num" id="bal">${fmt(u.balance)}</div><div class="muted">NEX · внутренние баллы приложения</div>
    <div class="chips"><span class="chip gold" id="chipPct">+${b.pct}% к майнингу</span><span class="chip" id="chipStreak">Серия: ${u.streak} дн.</span></div></div>`}
 function homeBody(u){
   const b=boostOf(u),L=levelOf(u),m=state.mining,zi=zoneIdx(b.level),pr=miningProg();
-  return `<div class="card"><div class="h"><h2>Energy Mining</h2><span class="tag ${m.status==='run'?'on':m.status==='ready'?'ok':''}">${{idle:'Остановлено',run:'Добыча идёт',ready:'Готово к сбору'}[m.status]}</span></div>
+  return `${eventCard(state.event)}<div class="card"><div class="h"><h2>Energy Mining</h2><span class="tag ${m.status==='run'?'on':m.status==='ready'?'ok':''}">${{idle:'Остановлено',run:'Добыча идёт',ready:'Готово к сбору'}[m.status]}</span></div>
    <div class="timer" id="tm">24:00:00</div>
    <div class="rail"><i id="pb" style="width:${pr}%"></i><svg id="rkm" class="rkm" viewBox="-30 -17 58 34" style="left:${pr}%"><use href="#rk"/></svg></div>
    <button class="btn" id="mb"></button></div>
@@ -335,7 +401,7 @@ const Views = {
 
  missions(u){
   const b=boostOf(u);
-  const cur=m=>({invites:u.invited,streak:u.streak,earned:u.earned,mines:u.mines,lucky:u.luckies,level:b.level,refearn:u.refReward})[m.kind]||0;
+  const cur=m=>({invites:u.invited,streak:u.streak,earned:u.earned,mines:u.mines,lucky:u.luckies,level:b.level,refearn:u.refReward,checkin:1,luckytoday:state.lucky?1:0,minetoday:u.mineToday?1:0})[m.kind]||0;
   const btnT=m=>m.s==='done'?'Готово':m.s==='check'?'…':(m.link?(m.opened?'Проверить':'Открыть'):(cur(m)>=m.param?'Забрать':'Проверить'));
   const row=m=>{const c=Math.min(cur(m),m.param||0);return `<div class="card mis ${m.s}"><div class="m"><div class="ico">${svg(m.ic)}</div><div class="t"><b>${m.t}</b><span class="muted">${m.d}</span></div><button class="btn sm" data-m="${m.id}" ${m.s!=='new'?'disabled':''}>${btnT(m)}</button></div>
    <div class="mfoot"><span class="rw">+${m.r} NEX</span>${m.param&&m.s!=='done'?`<div class="mprog"><i style="width:${Math.round(c/m.param*100)}%"></i></div><small>${fmt0(c)} / ${fmt0(m.param)}</small>`:`<span class="tag ${m.s==='done'?'ok':''}">${{new:'Новое',check:'Проверка…',done:'Выполнено'}[m.s]}</span>`}</div></div>`};
@@ -365,6 +431,17 @@ const Views = {
   ${rest.length?`<div>${rest.map((r,i)=>`<div class="rk ${r.me?'me':''}"><span class="n">${i+4}</span>${Avatar(r.name)}<b>${esc(r.name)}</b><span class="rw">${fmt(r.earned)}</span></div>`).join('')}</div>`:''}
   <div class="rk me"><span class="n">${state.rank||'—'}</span>${Avatar(u.name)}<b>Вы</b><span class="rw">${fmt(u.earned)}</span></div>`},
 
+ casino(u){
+  const top='<div class="top"><h1>Монетка</h1></div>';
+  if(!(state.features&&state.features.casino))return top+`<div class="card"><div class="intro">${rocketSvg()}<div class="muted">Мини-игра «Орёл и решка» скоро будет доступна.</div></div></div>`;
+  const f=state.fl,pot=f.pot>0,busy=f.flipping;
+  const sides=lab=>`<div class="sides"><button class="sidebtn red" data-side="red" ${busy?'disabled':''}>Красный${lab}</button><button class="sidebtn blue" data-side="blue" ${busy?'disabled':''}>Синий${lab}</button></div>`;
+  const bet=`<div class="muted" style="text-align:center;margin-bottom:8px">Ставка, NEX</div><input class="stakeinput" id="stake" type="number" inputmode="numeric" min="10" value="${f.stake}"><div class="qchips">${[10,50,100,500,1000].map(v=>`<button class="qchip" data-q="${v}">${v}</button>`).join('')}<button class="qchip" data-q="max">MAX</button></div><div class="muted" style="text-align:center;margin:8px 0 0">Выберите сторону монеты</div>${sides('')}`;
+  const potUi=`<div class="pot"><div class="muted">Банк · серия ${f.streak}</div><b class="num">${fmt0(f.pot)} NEX</b></div><button class="btn" id="cash" ${busy?'disabled':''}>Забрать ${fmt0(f.pot)} NEX</button><div class="muted" style="text-align:center;margin:12px 0 0">Или рискнуть: угадайте сторону, и банк станет ${fmt0(f.pot*2)} NEX. Не угадаете — потеряете весь банк.</div>${sides(' ×2')}`;
+  return top+`<div class="card hero"><div class="coinwrap"><div class="coinarc" id="coinarc"><div class="coin3d" id="coin" style="transform:rotateX(${f.rot}deg)"><div class="face red">N</div><div class="face blue">N</div></div></div><div class="coinshadow"></div></div>
+   <div class="msg ${f.win===true?'win':f.win===false?'lose':''}" id="cmsg">${esc(f.msg||'')}</div>${pot?potUi:bet}<div class="hist">${f.hist.map(c=>`<i class="${c}"></i>`).join('')}</div></div>
+  <div class="card"><div class="m"><div class="ico">${svg('wallet')}</div><div class="t"><b>Баланс: ${fmt(u.balance)} NEX</b><span class="muted">Игра только на игровые баллы без денежной стоимости. Результат случайный, ставку можно потерять. Рекомендуется 18+.</span></div></div></div>`},
+
  wallet(u){
   const b=boostOf(u),L=levelOf(u),zi=zoneIdx(b.level),total=b.levels||1000,pages=Math.ceil(total/10),lv=state.levels;
   let page=state.lvPage==null?Math.floor((b.level-1)/10):state.lvPage;page=Math.max(0,Math.min(pages-1,page));
@@ -386,6 +463,8 @@ const Views = {
   <div class="card"><div class="h"><h2>Токен в кошельке</h2><span class="tag">Скоро</span></div>
    <div class="intro">${rocketSvg()}<div class="muted">После запуска токена NEX к бонусу за баланс добавится бонус за токены на подключённом кошельке. Подключение кошелька и условия появятся вместе с запуском токена, сроки и детали объявим в канале.</div></div>
    <button class="btn" style="margin-top:12px" disabled>Подключить кошелёк</button>
+   <button class="btn" style="margin-top:10px" disabled>Вывести токен</button>
+   <div class="note">Вывод откроется после запуска токена и подключения кошелька.</div>
    <button class="btn ghost" id="nl" style="margin-top:10px">Новости в канале</button></div>`},
 
  profile(u){const b=boostOf(u),L=levelOf(u),zi=zoneIdx(b.level);
@@ -394,27 +473,109 @@ const Views = {
    <div class="chips2"><span class="chip2 gold">Уровень ${b.level}</span><span class="chip2">${zoneOf(b.level)}</span></div></div>
   <div class="card"><div class="m">${zoneIcon(zi,46)}<div class="t"><b>Уровень ${L.name}</b><span class="muted">${L.nn?'до '+L.nn+': '+fmt0(L.next)+' NEX':'Максимум'}</span></div></div><div class="bar" style="margin-top:12px"><i style="width:${L.pct}%"></i></div></div>
   <div class="row two"><div class="card stat"><b>${fmt(u.earned)}</b><span>Заработано</span></div><div class="card stat"><b>${u.invited}</b><span>Приглашено</span></div><div class="card stat"><b>${u.streak}</b><span>Дней подряд</span></div><div class="card stat"><b>${u.mines}</b><span>Сборов майнинга</span></div></div>
-  <button class="btn ghost" id="pch" style="margin-bottom:10px">Наш канал</button><button class="btn" id="psh">Пригласить друга</button>`}
+  <button class="btn ghost" id="ntf" style="margin-bottom:10px">Уведомления о майнинге: ${u.notify!==false?'включены':'выключены'}</button><button class="btn ghost" id="phow" style="margin-bottom:10px">Как играть</button><button class="btn ghost" id="ppol" style="margin-bottom:10px">Политика использования</button><button class="btn ghost" id="pch" style="margin-bottom:10px">Наш канал</button><button class="btn" id="psh">Пригласить друга</button>`}
 };
 
 /* ---------- Анимации наград ---------- */
-function reward(amount){
+function reward(amount){burst(amount);addBalance(amount);}
+function burst(amount){
   for(let i=0;i<22;i++){const s=document.createElement('i');s.className='spark';const a=Math.random()*6.28,d=80+Math.random()*120;
    s.style.setProperty('--x',Math.cos(a)*d+'px');s.style.setProperty('--y',Math.sin(a)*d+'px');document.body.appendChild(s);setTimeout(()=>s.remove(),1000);}
   const p=document.createElement('div');p.className='pop';p.innerHTML=`<div class="box">${rocketSvg()}<div class="muted">Награда получена</div><span class="num">+${fmt0(amount)} NEX</span></div>`;
   p.onclick=()=>p.remove();document.body.appendChild(p);setTimeout(()=>p.remove(),1900);
   if(tg&&tg.HapticFeedback)try{tg.HapticFeedback.notificationOccurred('success')}catch(e){}
-  addBalance(amount);
 }
 function addBalance(a){const u=state.user,from=u.balance;u.balance+=a;u.earned+=a;const t0=performance.now();
   (function f(t){const k=Math.min((t-t0)/900,1),el=$('#bal');if(el)el.textContent=fmt(from+(u.balance-from)*k);if(k<1)requestAnimationFrame(f)})(t0);}
+
+/* ---------- Окна: как играть, политика ---------- */
+function closeModal(id){const m=$('#'+(id||'modal'));if(m)m.remove();if(!$('.modal'))document.body.style.overflow='';}
+function showModal(html,id,top){id=id||'modal';closeModal(id);const m=document.createElement('div');m.id=id;m.className='modal'+(top?' top':'');m.innerHTML='<div class="sheet">'+html+'</div>';m.onclick=e=>{if(e.target===m&&!m.dataset.lock)closeModal(id)};document.body.appendChild(m);document.body.style.overflow='hidden';return m;}
+const HOW=[
+ ['Добро пожаловать в NEXORA','Это игра в Telegram: вы майните баллы NEX и поднимаетесь по уровням космоса.'],
+ ['Майнинг и награды','Запускайте Energy Mining раз в 24 часа и забирайте награду. Каждый день забирайте Lucky Reward и выполняйте задания.'],
+ ['Уровни и бонус','Чем больше NEX на балансе, тем выше ваш уровень (всего 1000) и награда за цикл майнинга.'],
+ ['Друзья','Приглашайте друзей по своей ссылке: когда друг начнёт играть, вы получите бонус, а дальше процент с его наград.'],
+ ['Монетка и правила','В разделе Casino есть мини-игра «Орёл и решка» на игровые баллы. NEX — внутренние баллы без денежной стоимости.']
+];
+function seenOnb(){try{return localStorage.getItem('nx_onb')==='1'}catch(e){return true}}
+function showHowTo(first){
+  let i=0;const m=showModal('');if(first)m.dataset.lock='1';
+  const finish=()=>{try{localStorage.setItem('nx_onb','1')}catch(e){}closeModal();};
+  const draw=()=>{const last=i===HOW.length-1;
+    m.firstChild.innerHTML=`<div class="slide">${rocketSvg('big')}<h2>${HOW[i][0]}</h2><p>${HOW[i][1]}</p></div><div class="dots">${HOW.map((_,k)=>`<i class="${k===i?'on':''}"></i>`).join('')}</div><button class="btn" id="hn">${last?'Начать':'Далее'}</button>${last?'<div class="note">Нажимая «Начать», вы принимаете <button class="linkbtn" id="hp">Политику использования</button></div>':'<button class="linkbtn" id="hs" style="display:block;margin:8px auto 0">Пропустить</button>'}`;
+    $('#hn').onclick=()=>{if(last)finish();else{i++;draw();}};
+    const hp=$('#hp');if(hp)hp.onclick=showPolicy;const hs=$('#hs');if(hs)hs.onclick=finish;};
+  draw();
+}
+function showPolicy(){
+  showModal(`<div class="sh-h"><h2>Политика использования</h2><button class="x" id="mx2">✕</button></div><div class="doc">
+<h3>1. О приложении</h3><p>NEXORA — развлекательное приложение в Telegram. NEX — внутренние игровые баллы. Они не являются деньгами, ценными бумагами или средством платежа и на данный момент не имеют денежной стоимости. Возможность обмена или вывода не гарантируется.</p>
+<h3>2. Правила</h3><p>Один человек — один аккаунт. Запрещены боты, скрипты, использование уязвимостей, накрутка приглашений и любые попытки обмануть систему. За нарушения администрация может заблокировать аккаунт и обнулить баллы.</p>
+<h3>3. Мини-игра «Орёл и решка»</h3><p>Игра ведётся только на игровые баллы и служит развлечением. Результат броска случайный, ставку можно потерять полностью. Денежных выигрышей нет. Рекомендуется пользователям 18+. Администрация вправе изменить или отключить игру.</p>
+<h3>4. Токен и вывод</h3><p>Подключение кошелька и вывод токена пока недоступны. Условия, сроки и ограничения будут опубликованы отдельно в новостном канале.</p>
+<h3>5. Данные</h3><p>Мы храним ваш Telegram ID, имя и игровую статистику, чтобы приложение работало. Данные не передаются третьим лицам, кроме сервисов, на которых работает приложение.</p>
+<h3>6. Изменения</h3><p>Правила могут обновляться. Продолжая пользоваться приложением, вы соглашаетесь с актуальной версией.</p>
+<h3>7. Связь</h3><p>Новости и поддержка: @nexorafarm_news</p></div>`,'modal2',true);
+  $('#mx2').onclick=()=>closeModal('modal2');
+}
+
+/* ---------- Мини-игра «Орёл и решка» ---------- */
+const RU={red:'красный',blue:'синий'};
+function setMsg(t,cls){const el=$('#cmsg');if(el){el.textContent=t;el.className='msg '+(cls||'');}}
+function lockCasino(v){document.querySelectorAll('[data-side],#cash').forEach(b=>{b.disabled=v;});}
+function tossCoin(result){
+  const f=state.fl,coin=$('#coin'),arc=$('#coinarc');
+  if(!coin)return Promise.resolve();
+  const base=Math.ceil(f.rot/360)*360,target=base+1800+(result==='red'?0:180);
+  coin.style.transition='transform 1.9s cubic-bezier(.15,.7,.25,1)';coin.style.transform='rotateX('+target+'deg)';
+  arc.classList.remove('toss');void arc.offsetWidth;arc.classList.add('toss');
+  f.rot=target;
+  return new Promise(r=>setTimeout(r,2000));
+}
+async function doFlip(kind,side){
+  const f=state.fl;if(state.busy||f.flipping)return;
+  if(kind==='start'){
+    const stake=Math.floor(Number(f.stake)||0);
+    if(stake<10){notify('Минимальная ставка 10 NEX');return;}
+    if(stake>state.user.balance){notify('Недостаточно NEX для такой ставки');return;}
+    f.stake=stake;
+  }
+  state.busy=true;f.flipping=true;lockCasino(true);setMsg('Бросаем…','');
+  let s;
+  try{s=kind==='start'?await api.flipStart(f.stake,side):await api.flipNext(side);}
+  catch(e){f.flipping=false;state.busy=false;lockCasino(false);setMsg('','');notify(errText(e.message));if(e.message==='open_pot'||e.message==='no_pot')resync();return;}
+  await tossCoin(s.result);
+  applyDelta(s);
+  f.hist.unshift(s.result);f.hist=f.hist.slice(0,10);
+  f.win=s.win;f.msg=s.win?('Выпал '+RU[s.result]+'! Банк '+fmt0(s.pot)+' NEX'):('Выпал '+RU[s.result]+'. Ставка проиграна');
+  f.flipping=false;state.busy=false;
+  if(state.tab==='casino')render();
+  if(!s.win&&tg&&tg.HapticFeedback){try{tg.HapticFeedback.notificationOccurred('error')}catch(e){}}
+}
+async function cashOut(){
+  const f=state.fl;if(state.busy||f.flipping||f.pot<=0)return;
+  state.busy=true;lockCasino(true);
+  try{const s=await api.flipCash();applyDelta(s);burst(s.won);f.msg='Забрано '+fmt0(s.won)+' NEX';f.win=true;}
+  catch(e){notify(errText(e.message));resync();}
+  finally{state.busy=false;if(state.tab==='casino')render();}
+}
+function bindCasino(){
+  const inp=$('#stake');
+  if(inp)inp.oninput=()=>{state.fl.stake=Math.max(0,Math.floor(Number(inp.value)||0));};
+  document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{
+    const v=b.dataset.q;state.fl.stake=v==='max'?Math.max(10,Math.floor(state.user.balance)):Number(v);
+    if(inp)inp.value=state.fl.stake;});
+  document.querySelectorAll('[data-side]').forEach(b=>b.onclick=()=>doFlip(state.fl.pot>0?'next':'start',b.dataset.side));
+  const c=$('#cash');if(c)c.onclick=cashOut;
+}
 
 /* ---------- Рендер и события ---------- */
 function animate(){const ap=$('#app');ap.classList.remove('anim');void ap.offsetWidth;ap.classList.add('anim');clearTimeout(animate.t);animate.t=setTimeout(()=>ap.classList.remove('anim'),800);}
 function resync(){ api.me().then(()=>{ if(state.tab==='home')updateHome(); else render(); }).catch(()=>{}); }
 const shareUrl=()=>'https://t.me/share/url?url='+encodeURIComponent(refLink())+'&text='+encodeURIComponent('Фарми NEX в NEXORA 🚀');
 function buildNav(){
-  $('#nav').innerHTML=['home','missions','network','ranking','wallet','profile'].map(k=>`<button data-t="${k}" class="${state.tab===k?'on':''}">${svg(k)}${{home:'Home',missions:'Missions',network:'Network',ranking:'Ranking',wallet:'Wallet',profile:'Profile'}[k]}</button>`).join('');
+  $('#nav').innerHTML=['home','missions','network','ranking','casino','wallet','profile'].map(k=>`<button data-t="${k}" class="${state.tab===k?'on':''}">${svg(k)}${{home:'Home',missions:'Missions',network:'Network',ranking:'Ranking',casino:'Casino',wallet:'Wallet',profile:'Profile'}[k]}</button>`).join('');
   $('#nav').querySelectorAll('button').forEach(b=>b.onclick=()=>{
     if(state.tab===b.dataset.t)return;
     state.tab=b.dataset.t;animate();render();scrollTo(0,0);
@@ -425,7 +586,8 @@ function buildNav(){
 function render(){
   $('#app').innerHTML=Views[state.tab](state.user);
   if(state.navTab!==state.tab){buildNav();state.navTab=state.tab;}
-  if(state.tab==='home')bindHome();
+  if(state.tab==='home'){bindHome();const hb=$('#hb');if(hb)hb.onclick=()=>showHowTo(false);}
+  if(state.tab==='casino')bindCasino();
   if(state.tab==='missions')bindMissions();
   if(state.tab==='network'){
     $('#cp').onclick=e=>{try{navigator.clipboard.writeText(refLink())}catch(x){}e.target.textContent='Готово'};
@@ -434,6 +596,9 @@ function render(){
   if(state.tab==='profile'){
     $('#pch').onclick=()=>openLink(CHANNEL_URL);
     $('#psh').onclick=()=>openLink(shareUrl());
+    $('#phow').onclick=()=>showHowTo(false);
+    $('#ppol').onclick=showPolicy;
+    $('#ntf').onclick=async()=>{const u=state.user,nv=!(u.notify!==false);u.notify=nv;render();try{await api.settings(nv)}catch(e){u.notify=!nv;render();notify(errText(e.message))}};
   }
   if(state.tab==='wallet'){
     $('#nl').onclick=()=>openLink(CHANNEL_URL);
@@ -508,6 +673,6 @@ function tick(){
 }
 setInterval(tick,1000);
 
-api.me().then(()=>{animate();render()}).catch(()=>{
+api.me().then(()=>{animate();render();if(!seenOnb())showHowTo(true);}).catch(()=>{
   $('#app').innerHTML='<div class="card" style="margin:40px 0;text-align:center"><b>Не удалось загрузить данные</b><div class="muted">Откройте приложение через бота в Telegram или подождите минуту и обновите.</div></div>';
 });
