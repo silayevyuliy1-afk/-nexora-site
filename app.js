@@ -423,13 +423,13 @@ const Views = {
    <div class="lvlrow"><div class="pct">3%</div><div class="t"><b>Второй уровень</b><span class="muted">${u.l2} пользователей</span></div></div></div>`},
 
  ranking(u){
-  const t=state.top.slice();while(t.length<3)t.push({name:'—',earned:0,empty:true});
-  const pc=(i,cls,n)=>`<div class="pc ${cls}">${Avatar(t[i].name)}<b>${esc(t[i].name)}</b><small>${t[i].empty?'':fmt(t[i].earned)}</small><div class="ped">${n}</div></div>`;
+  const t=state.top.slice();while(t.length<3)t.push({name:'—',score:0,empty:true});
+  const pc=(i,cls,n)=>`<div class="pc ${cls}">${Avatar(t[i].name)}<b>${esc(t[i].name)}</b><small>${t[i].empty?'':fmt(t[i].score)}</small><div class="ped">${n}</div></div>`;
   const rest=t.slice(3).filter(r=>!r.empty);
-  return `<div class="top"><h1>Рейтинг</h1></div>${state.topLoaded?'':'<div class="note">Загрузка…</div>'}
+  return `<div class="top"><h1>Рейтинг</h1></div><div class="note" style="margin-top:0">По балансу NEX. Банк монетки засчитывается после «Забрать».</div>${state.topLoaded?'':'<div class="note">Загрузка…</div>'}
   <div class="pod">${pc(1,'p2',2)}${pc(0,'p1',1)}${pc(2,'p3',3)}</div>
-  ${rest.length?`<div>${rest.map((r,i)=>`<div class="rk ${r.me?'me':''}"><span class="n">${i+4}</span>${Avatar(r.name)}<b>${esc(r.name)}</b><span class="rw">${fmt(r.earned)}</span></div>`).join('')}</div>`:''}
-  <div class="rk me"><span class="n">${state.rank||'—'}</span>${Avatar(u.name)}<b>Вы</b><span class="rw">${fmt(u.earned)}</span></div>`},
+  ${rest.length?`<div>${rest.map((r,i)=>`<div class="rk ${r.me?'me':''}"><span class="n">${i+4}</span>${Avatar(r.name)}<b>${esc(r.name)}</b><span class="rw">${fmt(r.score)}</span></div>`).join('')}</div>`:''}
+  <div class="rk me"><span class="n">${state.rank||'—'}</span>${Avatar(u.name)}<b>Вы</b><span class="rw">${fmt(u.balance)}</span></div>`},
 
  casino(u){
   const top='<div class="top"><h1>Монетка</h1></div>';
